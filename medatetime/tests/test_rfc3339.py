@@ -1,18 +1,16 @@
 import unittest
 from copy import deepcopy
-from datetime import datetime, timedelta, tzinfo
-from pickle import loads, dumps
+from datetime import datetime, timedelta, timezone, tzinfo
+from pickle import dumps, loads
+
 import medatetime
-import pickle
-import copy
 
 NO_DST = timedelta(0)
 
 
 class Test(unittest.TestCase):
-
     def test_utcnow(self):
-        dt_now = datetime.utcnow()
+        dt_now = datetime.now(timezone.utc)
         now = medatetime.utcnow()
 
         self.assertIsInstance(now, datetime)
@@ -41,7 +39,7 @@ class Test(unittest.TestCase):
         # self.assertEqual(now.microsecond, dt_now.microsecond)
 
     def test_from_and_to_string(self):
-        rfc3339 = '2016-07-15T12:33:20.123000+01:30'
+        rfc3339 = "2016-07-15T12:33:20.123000+01:30"
         dt = medatetime.from_string(rfc3339)
 
         self.assertIsInstance(dt, datetime)
@@ -56,7 +54,7 @@ class Test(unittest.TestCase):
         self.assertEqual(dt.dst(), NO_DST)
         self.assertEqual(medatetime.to_string(dt), rfc3339)
 
-        rfc3339 = '2016-07-18T12:58:26.485897-02:00'
+        rfc3339 = "2016-07-18T12:58:26.485897-02:00"
         dt = medatetime.from_string(rfc3339)
         self.assertEqual(medatetime.to_string(dt), rfc3339)
 
@@ -121,7 +119,7 @@ class Test(unittest.TestCase):
         HOUR = 3600
 
         for t in range(0, DAY, HOUR):
-            dt = datetime.utcfromtimestamp(t)
+            dt = datetime.fromtimestamp(t, timezone.utc)
             udt = medatetime.utcfromtimestamp(t)
 
             self.assertIsInstance(udt, datetime)
@@ -137,7 +135,7 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.dst(), NO_DST)
 
         for t in range(0, DAY * -1, HOUR * -1):
-            dt = datetime.utcfromtimestamp(t)
+            dt = datetime.fromtimestamp(t, timezone.utc)
             udt = medatetime.utcfromtimestamp(t)
 
             self.assertIsInstance(udt, datetime)
@@ -154,13 +152,13 @@ class Test(unittest.TestCase):
 
     def test_broken_from_string(self):
         invalid = [
-            '2016-07-15 12:33:20.123000+01:30',
-            '2016-13-15T12:33:20.123000+01:30',
-            '20161315T12:33:20.123000+01:30',
-            'Hello World',
-            '2016-07-15 12:33:20.123000+01:302016-07-15 12:33:20.123000+01:30',
-            '2016-07-15T12:33:20.1Z0',
-            '2016-07-15T12:33:20.1 +01:30f',
+            "2016-07-15 12:33:20.123000+01:30",
+            "2016-13-15T12:33:20.123000+01:30",
+            "20161315T12:33:20.123000+01:30",
+            "Hello World",
+            "2016-07-15 12:33:20.123000+01:302016-07-15 12:33:20.123000+01:30",
+            "2016-07-15T12:33:20.1Z0",
+            "2016-07-15T12:33:20.1 +01:30f",
         ]
 
         for r in invalid:
@@ -169,24 +167,21 @@ class Test(unittest.TestCase):
 
     def test_ok_from_string(self):
         rfc3339s = [
-            '2016-07-15 T 12:33:20.123000 +01:30',
-            '2016-07-15 T 12:33:20.123000 +01:30',
-            '2016-07-15T12:33:20.123 +01:30',
-            '2016-07-15T12:33:20 +01:30',
-            '2016-07-15T12:33:20 Z',
-            '2016-07-15T12:33:20',
-            '2016-07-15t12:33:20',
-            '2016-07-15T12:33:20.1 +01:30',
+            "2016-07-15 T 12:33:20.123000 +01:30",
+            "2016-07-15 T 12:33:20.123000 +01:30",
+            "2016-07-15T12:33:20.123 +01:30",
+            "2016-07-15T12:33:20 +01:30",
+            "2016-07-15T12:33:20 Z",
+            "2016-07-15T12:33:20",
+            "2016-07-15t12:33:20",
+            "2016-07-15T12:33:20.1 +01:30",
         ]
 
         for r in rfc3339s:
-            self.assertIsInstance(
-                medatetime.from_string(r),
-                datetime
-            )
+            self.assertIsInstance(medatetime.from_string(r), datetime)
 
     def test_tzone(self):
-        rfc3339 = '2016-07-15T12:33:20.123000+01:30'
+        rfc3339 = "2016-07-15T12:33:20.123000+01:30"
         dt = medatetime.from_string(rfc3339)
         offset = dt.tzinfo.utcoffset()
         dst = dt.tzinfo.dst()
@@ -195,7 +190,7 @@ class Test(unittest.TestCase):
         self.assertEqual(offset.total_seconds() / 60, 90)
         self.assertEqual(dst, NO_DST)
 
-        rfc3339 = '2016-07-15T12:33:20.123000Z'
+        rfc3339 = "2016-07-15T12:33:20.123000Z"
         dt = medatetime.from_string(rfc3339)
         offset = dt.tzinfo.utcoffset()
         dst = dt.tzinfo.dst()
@@ -204,7 +199,7 @@ class Test(unittest.TestCase):
         self.assertEqual(offset.total_seconds(), 0)
         self.assertEqual(dst, NO_DST)
 
-        rfc3339 = '2016-07-15T12:33:20.123000-02:00'
+        rfc3339 = "2016-07-15T12:33:20.123000-02:00"
         dt = medatetime.from_string(rfc3339)
         offset = dt.tzinfo.utcoffset()
         dst = dt.tzinfo.dst()
@@ -227,41 +222,40 @@ class Test(unittest.TestCase):
             def dst(self, dt=None):
                 return timedelta(seconds=0)
 
-        dt = datetime.now(TZInvalid())
+        dt = datetime.now(TZInvalid())  # ty: ignore[abstract-class-instantiation]
 
         with self.assertRaises(ValueError):
             medatetime.to_string(dt)
 
     def test_variable_fraction(self):
-        rfc3339 = '2016-07-15T12:33:20.1'
-        d1 = medatetime.from_string(rfc3339 + ('0' * 5) + 'Z')
+        rfc3339 = "2016-07-15T12:33:20.1"
+        d1 = medatetime.from_string(rfc3339 + ("0" * 5) + "Z")
 
-        for x in range(0, 6):
-            d2 = medatetime.from_string(rfc3339 + ('0' * x) + 'Z')
+        for x in range(6):
+            d2 = medatetime.from_string(rfc3339 + ("0" * x) + "Z")
             self.assertEqual(d1, d2)
 
         self.assertEqual(
-            medatetime.from_string('2016-07-15T12:33:20.123Z'),
-            medatetime.from_string('2016-07-15T12:33:20.123000Z'),
+            medatetime.from_string("2016-07-15T12:33:20.123Z"),
+            medatetime.from_string("2016-07-15T12:33:20.123000Z"),
         )
 
         self.assertEqual(
-            medatetime.from_string('2016-07-15T12:33:20.0Z'),
-            medatetime.from_string('2016-07-15T12:33:20Z'),
+            medatetime.from_string("2016-07-15T12:33:20.0Z"),
+            medatetime.from_string("2016-07-15T12:33:20Z"),
         )
 
     def test_pickle(self):
-        rfc3339 = '2016-07-15T12:33:20.123000+01:30'
+        rfc3339 = "2016-07-15T12:33:20.123000+01:30"
         dt = medatetime.from_string(rfc3339)
         pickle = dumps(dt)
         self.assertEqual(dt.tzinfo.offset, loads(pickle).tzinfo.offset)
 
     def test_deepcopy(self):
-        rfc3339 = '2016-07-15T12:33:20.123000+01:30'
+        rfc3339 = "2016-07-15T12:33:20.123000+01:30"
         dt = medatetime.from_string(rfc3339)
         self.assertEqual(dt, deepcopy(dt))
 
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()
