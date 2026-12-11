@@ -79,7 +79,8 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.microsecond, dt.microsecond)
 
             # behavior change 1: labeled with the local offset, not +00:00
-            self.assertEqual(udt.utcoffset(), dt.astimezone().utcoffset())
+            # naive astimezone() probes a day earlier, which Windows rejects near the epoch
+            self.assertEqual(udt.utcoffset(), datetime.fromtimestamp(t, UTC).astimezone().utcoffset())
             self.assertEqual(udt.timestamp(), t)
             self.assertEqual(udt.dst(), NO_DST)
 
