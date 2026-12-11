@@ -98,6 +98,8 @@ skip = "*win32 *arm64"
 branch = true
 omit = [
     "medatetime/tests/integration/*",
+    # PyPy fallback, not imported on CPython
+    "medatetime/_pure.py",
 ]
 
 [tool.coverage.report]
