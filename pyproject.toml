@@ -41,6 +41,7 @@ develop = [
     "codespell",
     "hatch-cpp",
     "hatchling",
+    "hypothesis",
     "mdformat",
     "mdformat-myst",
     "mdformat-tables>=1",
@@ -50,6 +51,7 @@ develop = [
     "ruff",
     "twine",
     "ty",
+    "udatetime; sys_platform != 'win32'",
     "uv",
     "wheel",
 ]

@@ -46,20 +46,6 @@ typedef struct {
 
 static int local_utc_offset; // local's system offset to UTC, init later
 
-/*
- * Remove space characters from source
- */
-static void _strip_spaces(char *source) {
-    char *i = source;
-
-    while(*source != 0) {
-        *i = *source++;
-        if (*i != ' ') i++;
-    }
-
-    *i = 0;
-}
-
 /* Get the local time zone's offset to UTC
  *
  * Uses tm_gmtoff in tm struct, which requires a POSIX system.
@@ -97,254 +83,6 @@ static double _gettime(void) {
     clock_gettime(CLOCK_REALTIME_COARSE, &ts);
     return ((double)ts.tv_sec) + ((double)ts.tv_nsec * 0.000000001);
 #endif
-}
-
-/*
- * Parse a RFC3339 full-date
- * full-date = date-fullyear "-" date-month "-" date-mday
- * Ex. 2007-08-31
- *
- * Characters after date-mday are being ignored, so you can pass a
- * date-time string and parse out only the full-date part.
- */
-static void _parse_date(char *date_string, date_struct *d) {
-    // operate on string copy
-    char* const tokens = strdup(date_string);
-
-    // remove spaces
-    _strip_spaces(tokens);
-
-    // invalidate date_struct
-    (*d).ok = 0;
-
-    if (strlen(tokens) < 10)
-        return;
-
-    int status = sscanf(
-        tokens, "%04d-%02d-%02d", &((*d).year), &((*d).month), &((*d).day)
-    );
-    free((char*)tokens);
-
-    // Validate parsed tokens
-    if (status != 3) return;
-    if ((*d).year < 1 || (*d).year > 9999) return;
-    if ((*d).month < 1 || (*d).month > 12) return;
-    if ((*d).day < 1 || (*d).day > 31) return;
-
-    unsigned int leap = ((*d).year % 4 == 0) &&\
-        ((*d).year % 100 || ((*d).year % 400 == 0));
-
-    // Validate max day based on month
-    switch((*d).month) {
-        case 1:
-            if ((*d).day > 31)
-                return;
-            break;
-        case 2:
-            if (leap > 0) {
-                if ((*d).day > 29)
-                    return;
-            } else {
-                if ((*d).day > 28)
-                    return;
-            }
-            break;
-        case 3:
-            if ((*d).day > 31)
-                return;
-            break;
-        case 4:
-            if ((*d).day > 30)
-                return;
-            break;
-        case 5:
-            if ((*d).day > 31)
-                return;
-            break;
-        case 6:
-            if ((*d).day > 30)
-                return;
-            break;
-        case 7:
-            if ((*d).day > 31)
-                return;
-            break;
-        case 8:
-            if ((*d).day > 31)
-                return;
-            break;
-        case 9:
-            if ((*d).day > 30)
-                return;
-            break;
-        case 10:
-            if ((*d).day > 31)
-                return;
-            break;
-        case 11:
-            if ((*d).day > 30)
-                return;
-            break;
-        case 12:
-            if ((*d).day > 31)
-                return;
-            break;
-    }
-
-    (*d).ok = 1;
-}
-
-/*
- * Parse a RFC3339 partial-time or full-time
- * partial-time = time-hour ":" time-minute ":" time-second [time-secfrac]
- * full-time    = partial-time time-offset
- * Ex. 16:47:31.123+00:00, 18:21:00.123, 18:21:00
- *
- * If time_string is partial-time timezone will be UTC.
- * If time_string is date-time, full-date part will be ignored.
- */
-static void _parse_time(char *time_string, time_struct *t) {
-    // operate on string copy
-    char *tokens = strdup(time_string);
-    char *token_ptr = tokens;
-
-    // remove spaces
-    _strip_spaces(tokens);
-
-    // invalidate time_struct
-    (*t).ok = 0;
-
-    // must be at least hh:mm:ss, no timezone implicates UTC
-    if (strlen(tokens) < 8)
-        goto cleanup;
-
-    // check if time_string is date-time string, for convenience reasons
-    if ((strlen(tokens) > 11) && ((*(tokens + 10 ) == 'T') || (*(tokens + 10 ) == 't'))) {
-        tokens += 11;
-    }
-
-    int status = sscanf(
-        tokens, "%02d:%02d:%02d", &((*t).hour), &((*t).minute), &((*t).second)
-    );
-
-    // Validate parsed tokens
-    if (status != 3) goto cleanup;
-    if ((*t).hour < 0 || (*t).hour > 23) goto cleanup;
-    if ((*t).minute < 0 || (*t).minute > 59) goto cleanup;
-    if ((*t).second < 0 || (*t).second > 59) goto cleanup;
-
-    // dealt with hh:mm:ss
-    if (strlen(tokens) == 8) {
-        (*t).offset = 0;
-        (*t).ok = 1;
-        goto cleanup;
-    } else {
-        tokens += 8;
-    }
-
-    // check for fractions
-    if (*tokens == '.') {
-        tokens++;
-        char fractions[7] = {0};
-
-        // Substring fractions, max 6 digits for usec
-        for (unsigned int i = 0; i < 6; i++) {
-            if ((*(tokens + i) >= 48) && (*(tokens + i) <= 57)) {
-                fractions[i] = *(tokens + i);
-            } else {
-                break;
-            }
-        }
-
-        // convert fractions to uint
-        status = sscanf(fractions, "%d", &((*t).fraction));
-
-        if (strlen(fractions) < 6 && strlen(fractions) > 0) {
-            (*t).fraction = (*t).fraction * pow(10, 6 - strlen(fractions)); // convert msec to usec
-        } else if (strlen(fractions) == 6) {
-            // all fine, already in usec
-        } else {
-            goto cleanup; // Invalid fractions must be msec or usec
-        }
-
-        // validate
-        if (status != 1) goto cleanup;
-        if ((*t).fraction < 0 || (*t).fraction > 999999) goto cleanup;
-
-        tokens += strlen(fractions);
-
-        // no timezone provided
-        if (strlen(tokens) == 0) {
-            (*t).offset = 0;
-            (*t).ok = 1;
-            goto cleanup;
-        }
-    }
-
-    // parse timezone
-    if ((*tokens == 'Z') || (*tokens == 'z')) {
-        (*t).offset = 0;
-
-        tokens++;
-        if (strlen(tokens) == 0) {
-            (*t).ok = 1;
-        } else {
-            (*t).ok = 0;
-        }
-
-        goto cleanup;
-    } else if ((*tokens == '+') || (*tokens == '-')) {
-        unsigned int tz_hour, tz_minute;
-
-        status = sscanf(tokens + 1, "%02d:%02d", &tz_hour, &tz_minute);
-
-        // validate
-        if (status != 2) goto cleanup;
-        if ((tz_hour < 0) || (tz_hour > 23)) goto cleanup;
-        if ((tz_minute < 0) || (tz_minute > 59)) goto cleanup;
-
-        // final offset
-        int tz_offset = (tz_hour * HOUR_IN_MINS) + tz_minute;
-
-        // make final offset negative
-        if (*tokens == '-') {
-            tz_offset = tz_offset * -1;
-        }
-
-        (*t).offset = tz_offset;
-
-        tokens = tokens + 6;
-        if (strlen(tokens) == 0) {
-            (*t).ok = 1;
-        } else {
-            (*t).ok = 0;
-        }
-    }
-
-cleanup:
-    free(token_ptr);
-    tokens = NULL;
-    token_ptr = NULL;
-    return;
-}
-
-/*
- * Parse a RFC3339 date-time
- * date-time = full-date "T" full-time
- * Ex. 2007-08-31T16:47:31+00:00 or 2007-12-24T18:21:00.123Z
- *
- * Using " " instead of "T" is NOT supported.
- */
-static void _parse_date_time(char *datetime_string, date_time_struct *dt) {
-    _parse_date(datetime_string, &((*dt).date));
-    if ((*dt).date.ok == 0)
-        return;
-
-    _parse_time(datetime_string, &((*dt).time));
-    if ((*dt).time.ok == 0)
-        return;
-
-    (*dt).ok = 1;
 }
 
 /*
@@ -710,20 +448,44 @@ static PyObject *localnow(PyObject *self) {
     return dtstruct_to_datetime_obj(&dt);
 }
 
-static PyObject *from_rfc3339_string(PyObject *self, PyObject *args) {
-    char *rfc3339_string;
-
-    if (!PyArg_ParseTuple(args, "s", &rfc3339_string))
+static PyObject *datetime_from_md(const md_datetime *dt) {
+    PyObject *tz = tz_for_offset(dt->offset);
+    if (tz == NULL)
         return NULL;
 
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _parse_date_time(rfc3339_string, &dt);
+    PyObject *result = PyDateTimeAPI->DateTime_FromDateAndTime(
+        dt->year, dt->month, dt->day, dt->hour, dt->minute, dt->second, dt->usec, tz, PyDateTimeAPI->DateTimeType
+    );
+    Py_DECREF(tz);
+    return result;
+}
 
-    check_date_time_struct(&dt);
-    if(PyErr_Occurred())
+static PyObject *from_rfc3339_string(PyObject *self, PyObject *arg) {
+    if (!PyUnicode_Check(arg)) {
+        PyErr_Format(PyExc_TypeError, "argument must be str, not %.200s", Py_TYPE(arg)->tp_name);
         return NULL;
+    }
 
-    return dtstruct_to_datetime_obj(&dt);
+    Py_ssize_t n;
+    const char *s = PyUnicode_AsUTF8AndSize(arg, &n);
+    if (s == NULL)
+        return NULL;
+    if (memchr(s, 0, (size_t)n) != NULL) {
+        PyErr_SetString(PyExc_ValueError, "embedded null character");
+        return NULL;
+    }
+
+    md_datetime dt;
+    switch (md_parse(s, (size_t)n, &dt)) {
+    case MD_OK:
+        return datetime_from_md(&dt);
+    case MD_DATE_INVALID:
+        PyErr_SetString(PyExc_ValueError, "Invalid RFC3339 date-time string. Date invalid.");
+        return NULL;
+    default:
+        PyErr_SetString(PyExc_ValueError, "Invalid RFC3339 date-time string. Time invalid.");
+        return NULL;
+    }
 }
 
 static PyObject *to_rfc3339_string(PyObject *self, PyObject *args) {
@@ -901,7 +663,7 @@ static PyMethodDef rfc3339_methods[] = {
     {
         "from_rfc3339_string",
         (PyCFunction) from_rfc3339_string,
-        METH_VARARGS,
+        METH_O,
         PyDoc_STR("Parse RFC3339 compliant date-time string.")
     },
     {
