@@ -127,13 +127,11 @@ verbose = true
 name = "medatetime/rfc3339"
 language = "c"
 binding = "cpython"
-sources = ["cpp/medatetime/rfc3339.c"]
-define-macros = ["_PYTHON3"]
-define-macros-linux = ["HAVE_CLOCKGETTIME"]
-define-macros-darwin = ["HAVE_CLOCKGETTIME"]
-define-macros-win32 = ["HAVE_FTIME"]
-extra-compile-args-linux = ["-Ofast", "-std=c99"]
-extra-compile-args-darwin = ["-Ofast", "-std=c99"]
+sources = ["cpp/medatetime/core.c", "cpp/medatetime/rfc3339.c"]
+std = "c11"
+extra-compile-args-linux = ["-O3", "-ffp-contract=off"]
+extra-compile-args-darwin = ["-O3", "-ffp-contract=off"]
+extra-compile-args-win32 = ["/O2"]
 libraries-linux = ["m"]
 
 

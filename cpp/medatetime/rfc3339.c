@@ -1,10 +1,10 @@
 #define _GNU_SOURCE 1
 
-#if defined(_PYTHON2) || defined(_PYTHON3)
 #include <Python.h>
 #include <datetime.h>
 #include <structmember.h>
-#endif
+
+#include "core.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -12,11 +12,10 @@
 #include <string.h>
 #include <time.h>
 
-#ifdef HAVE_FTIME
+#ifdef _WIN32
 #include <sys/timeb.h>
 #endif
 
-#define RFC3339_VERSION "0.0.16"
 #define DAY_IN_SECS 86400
 #define HOUR_IN_SECS 3600
 #define MINUTE_IN_SECS 60
@@ -87,39 +86,17 @@ static int _get_local_utc_offset(void) {
 #define CLOCK_REALTIME_COARSE CLOCK_REALTIME
 #endif
 
-/* Get current time using gettimeofday(), ftime() or time() depending on
- * support.
- */
+/* Get current time using clock_gettime(), or ftime() on Windows */
 static double _gettime(void) {
-#if defined(HAVE_CLOCKGETTIME)
-    struct timespec ts;
-    clock_gettime(CLOCK_REALTIME_COARSE, &ts);
-    return ((double)ts.tv_sec) + ((double)ts.tv_nsec * 0.000000001);
-#elif defined(HAVE_GETTIMEOFDAY)
-    // => Use gettimeofday() in usec
-    struct timeval t;
-#if defined(GETTIMEOFDAY_NO_TZ)
-    if (gettimeofday(&t) == 0)
-        return ((double)t.tv_sec) + ((double)t.tv_usec * 0.000001);
-#else
-    struct timezone *tz = NULL;
-    if (gettimeofday(&t, tz) == 0)
-        return ((double)t.tv_sec) + ((double)t.tv_usec * 0.000001);
-#endif
-#elif defined(HAVE_FTIME)
-    // => Use ftime() in msec
+#ifdef _WIN32
     struct timeb t;
     ftime(&t);
     return ((double)t.time) + ((double)t.millitm * 0.001);
 #else
-    // Fallback to time() in sec
-    time_t t;
-    time(&t);
-    return (double)t;
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME_COARSE, &ts);
+    return ((double)ts.tv_sec) + ((double)ts.tv_nsec * 0.000000001);
 #endif
-
-    // -Wreturn-type
-    return 0.0;
 }
 
 /*
@@ -505,85 +482,86 @@ static void _format_date_time(date_time_struct *dt, char* datetime_string) {
 
 
 /*
- * ***======================= C API =======================***
+ * CPython binding
  */
 
-typedef struct {
-    double (*get_time)(void);
-    void (*parse_date)(char*, date_struct*);
-    void (*parse_time)(char*, time_struct*);
-    void (*parse_date_time)(char*, date_time_struct*);
-    void (*timestamp_to_date_time)(double, date_time_struct*, int);
-    void (*format_date_time)(date_time_struct*, char*);
-    void (*utcnow)(date_time_struct*);
-    void (*localnow)(date_time_struct*);
-    int (*get_local_utc_offset)(void);
-} RFC3999_CAPI;
-
-extern RFC3999_CAPI CAPI = {
-    _gettime,
-    _parse_date,
-    _parse_time,
-    _parse_date_time,
-    _timestamp_to_date_time,
-    _format_date_time,
-    _utcnow,
-    _localnow,
-    _get_local_utc_offset
-};
-
+#define CACHED_OFFSETS 1439 /* valid UTC offsets are -23:59..+23:59 */
 
 /*
- * ***======================= CPython Section =======================***
- */
-
-#if defined(_PYTHON2) || defined(_PYTHON3)
-/*
- * class FixedOffset(tzinfo):
+ * class TZFixedOffset(tzinfo), offset in minutes
  */
 typedef struct {
     PyObject_HEAD
     int offset;
+    char cached;      /* shared by module results, must not change */
+    PyObject *delta;  /* utcoffset() result, created on first use */
 } FixedOffset;
 
+static PyTypeObject FixedOffset_type;
+static PyObject *tz_cache[2 * CACHED_OFFSETS + 1];
+static PyObject *zero_delta;
+
+static PyObject *new_fixed_offset(int offset) {
+    FixedOffset *self = (FixedOffset *)FixedOffset_type.tp_alloc(&FixedOffset_type, 0);
+    if (self == NULL)
+        return NULL;
+    self->offset = offset;
+    return (PyObject *)self;
+}
+
 /*
- * def __init__(self, offset):
- *     self.offset = offset
+ * New reference to the shared instance for offset, or a new instance for
+ * offsets outside -23:59..+23:59.
  */
+static PyObject *tz_for_offset(int offset) {
+    if (offset < -CACHED_OFFSETS || offset > CACHED_OFFSETS)
+        return new_fixed_offset(offset);
+
+    PyObject **slot = &tz_cache[offset + CACHED_OFFSETS];
+    if (*slot == NULL) {
+        *slot = new_fixed_offset(offset);
+        if (*slot == NULL)
+            return NULL;
+        ((FixedOffset *)*slot)->cached = 1;
+    }
+    Py_INCREF(*slot);
+    return *slot;
+}
+
 static int FixedOffset_init(FixedOffset *self, PyObject *args, PyObject *kwargs) {
-    int offset;
-    if (!PyArg_ParseTuple(args, "|i", &offset))
+    static char *keywords[] = {"offset", NULL};
+    int offset = 0;
+
+    if (!PyArg_ParseTupleAndKeywords(args, kwargs, "|i", keywords, &offset))
         return -1;
 
     self->offset = offset;
+    Py_CLEAR(self->delta);
     return 0;
 }
 
-/*
- * def utcoffset(self, dt):
- *     return timedelta(seconds=self.offset * 60)
- */
+static void FixedOffset_dealloc(FixedOffset *self) {
+    Py_XDECREF(self->delta);
+    Py_TYPE(self)->tp_free((PyObject *)self);
+}
+
 static PyObject *FixedOffset_utcoffset(FixedOffset *self, PyObject *args) {
-    return PyDelta_FromDSU(0, self->offset * 60, 0);
+    if (self->delta == NULL) {
+        self->delta = PyDelta_FromDSU(0, self->offset * 60, 0);
+        if (self->delta == NULL)
+            return NULL;
+    }
+    Py_INCREF(self->delta);
+    return self->delta;
 }
 
-/*
- * def dst(self, dt):
- *     return timedelta(0)
- */
 static PyObject *FixedOffset_dst(FixedOffset *self, PyObject *args) {
-    return PyDelta_FromDSU(0, 0, 0);
+    Py_INCREF(zero_delta);
+    return zero_delta;
 }
 
-/*
- * def tzname(self, dt):
- *     sign = '+'
- *     if self.offset < 0:
- *         sign = '-'
- *     return "%s%d:%d" % (sign, self.offset / 60, self.offset % 60)
- */
 static PyObject *FixedOffset_tzname(FixedOffset *self, PyObject *args) {
-    char tzname[7] = {0};
+    char tzname[16] = {0};
     char sign = '+';
     int offset = self->offset;
 
@@ -592,184 +570,104 @@ static PyObject *FixedOffset_tzname(FixedOffset *self, PyObject *args) {
         offset *= -1;
     }
 
-    sprintf(
-        tzname,
-        "%c%02d:%02d",
-        sign,
-        offset / HOUR_IN_MINS,
-        offset % HOUR_IN_MINS
-    );
-
-#ifdef _PYTHON3
+    snprintf(tzname, sizeof(tzname), "%c%02d:%02d", sign, offset / HOUR_IN_MINS, offset % HOUR_IN_MINS);
     return PyUnicode_FromString(tzname);
-#else
-    return PyString_FromString(tzname);
-#endif
 }
 
-/*
- * def __repr__(self):
- *     return self.tzname()
- */
 static PyObject *FixedOffset_repr(FixedOffset *self) {
-
     return FixedOffset_tzname(self, NULL);
 }
 
-/*
- * def __deepcopy__(self):
- */
-static PyTypeObject FixedOffset_type;
-PyObject *FixedOffset_deepcopy(FixedOffset *self) {
-    PyObject *new_offset = FixedOffset_type.tp_alloc(&FixedOffset_type, 0);
-    Py_INCREF(new_offset);
-    PyObject_SetAttrString(new_offset, "offset", PyLong_FromLong(self->offset));
-    return new_offset;
+static PyObject *FixedOffset_deepcopy(FixedOffset *self, PyObject *args) {
+    return new_fixed_offset(self->offset);
 }
 
-/*
- * def __getstate__(self):
- */
+static PyObject *FixedOffset_reduce(FixedOffset *self, PyObject *Py_UNUSED(ignored)) {
+    return Py_BuildValue("(O(i))", (PyObject *)Py_TYPE(self), self->offset);
+}
+
 static PyObject *FixedOffset_getstate(FixedOffset *self, PyObject *Py_UNUSED(ignored)) {
-    PyObject *ret = Py_BuildValue("{si}", "offset", self->offset);
-    return ret;
+    return Py_BuildValue("{si}", "offset", self->offset);
 }
 
 /*
- * def __setstate__(self):
+ * Kept so that pickles written before __reduce__ existed still load: they
+ * call TZFixedOffset() and then __setstate__ on the new object.
  */
 static PyObject *FixedOffset_setstate(FixedOffset *self, PyObject *state) {
-    /* Error check. */
+    if (self->cached) {
+        PyErr_SetString(PyExc_TypeError, "cannot modify a shared TZFixedOffset");
+        return NULL;
+    }
     if (!PyDict_CheckExact(state)) {
         PyErr_SetString(PyExc_ValueError, "Pickled object is not an offset.");
         return NULL;
     }
-    /* Borrowed reference but no need to incref as we create a C long from it. */
     PyObject *number = PyDict_GetItemString(state, "offset");
     if (number == NULL) {
         PyErr_SetString(PyExc_KeyError, "No \"offset\" in pickled.");
         return NULL;
     }
-    self->offset = (int) PyLong_AsLong(number);
+    int offset = (int)PyLong_AsLong(number);
+    if (offset == -1 && PyErr_Occurred())
+        return NULL;
+    self->offset = offset;
+    Py_CLEAR(self->delta);
     Py_RETURN_NONE;
 }
 
-
-/*
- * Class member / class attributes
- */
 static PyMemberDef FixedOffset_members[] = {
-    {"offset", T_INT, offsetof(FixedOffset, offset), 0, "UTC offset"},
+    {"offset", T_INT, offsetof(FixedOffset, offset), READONLY, "UTC offset in minutes"},
     {NULL}
 };
 
-/*
- * Class methods
- */
 static PyMethodDef FixedOffset_methods[] = {
     {"utcoffset", (PyCFunction)FixedOffset_utcoffset, METH_VARARGS, ""},
-    {"dst",       (PyCFunction)FixedOffset_dst,       METH_VARARGS, ""},
-    {"tzname",    (PyCFunction)FixedOffset_tzname,    METH_VARARGS, ""},
-    {"__deepcopy__", (PyCFunction) FixedOffset_deepcopy, METH_VARARGS, ""},
-    {"__getstate__", (PyCFunction) FixedOffset_getstate, METH_NOARGS, ""},
-    {"__setstate__", (PyCFunction) FixedOffset_setstate, METH_O, ""},
+    {"dst", (PyCFunction)FixedOffset_dst, METH_VARARGS, ""},
+    {"tzname", (PyCFunction)FixedOffset_tzname, METH_VARARGS, ""},
+    {"__deepcopy__", (PyCFunction)FixedOffset_deepcopy, METH_VARARGS, ""},
+    {"__reduce__", (PyCFunction)FixedOffset_reduce, METH_NOARGS, ""},
+    {"__getstate__", (PyCFunction)FixedOffset_getstate, METH_NOARGS, ""},
+    {"__setstate__", (PyCFunction)FixedOffset_setstate, METH_O, ""},
     {NULL}
 };
 
-#ifdef _PYTHON3
 static PyTypeObject FixedOffset_type = {
     PyVarObject_HEAD_INIT(NULL, 0)
-    "medatetime.rfc3339.TZFixedOffset",      /* tp_name */
-    sizeof(FixedOffset),                    /* tp_basicsize */
-    0,                                      /* tp_itemsize */
-    0,                                      /* tp_dealloc */
-    0,                                      /* tp_print */
-    0,                                      /* tp_getattr */
-    0,                                      /* tp_setattr */
-    0,                                      /* tp_as_async */
-    (reprfunc)FixedOffset_repr,             /* tp_repr */
-    0,                                      /* tp_as_number */
-    0,                                      /* tp_as_sequence */
-    0,                                      /* tp_as_mapping */
-    0,                                      /* tp_hash  */
-    0,                                      /* tp_call */
-    (reprfunc)FixedOffset_repr,             /* tp_str */
-    0,                                      /* tp_getattro */
-    0,                                      /* tp_setattro */
-    0,                                      /* tp_as_buffer */
-    Py_TPFLAGS_DEFAULT|Py_TPFLAGS_BASETYPE, /* tp_flags */
-    "TZInfo with fixed offset",             /* tp_doc */
+    .tp_name = "medatetime.rfc3339.TZFixedOffset",
+    .tp_basicsize = sizeof(FixedOffset),
+    .tp_dealloc = (destructor)FixedOffset_dealloc,
+    .tp_repr = (reprfunc)FixedOffset_repr,
+    .tp_str = (reprfunc)FixedOffset_repr,
+    .tp_flags = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_BASETYPE,
+    .tp_doc = "TZInfo with fixed offset",
+    .tp_methods = FixedOffset_methods,
+    .tp_members = FixedOffset_members,
+    .tp_init = (initproc)FixedOffset_init,
+    .tp_new = PyType_GenericNew,
 };
-#else
-static PyTypeObject FixedOffset_type = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
-    "medatetime.rfc3339.TZFixedOffset", /*tp_name*/
-    sizeof(FixedOffset),       /*tp_basicsize*/
-    0,                         /*tp_itemsize*/
-    0,                         /*tp_dealloc*/
-    0,                         /*tp_print*/
-    0,                         /*tp_getattr*/
-    0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
-    (reprfunc)FixedOffset_repr,/*tp_repr*/
-    0,                         /*tp_as_number*/
-    0,                         /*tp_as_sequence*/
-    0,                         /*tp_as_mapping*/
-    0,                         /*tp_hash */
-    0,                         /*tp_call*/
-    (reprfunc)FixedOffset_repr,/*tp_str*/
-    0,                         /*tp_getattro*/
-    0,                         /*tp_setattro*/
-    0,                         /*tp_as_buffer*/
-    Py_TPFLAGS_DEFAULT |
-    Py_TPFLAGS_BASETYPE,       /*tp_flags*/
-    "TZInfo with fixed offset",/* tp_doc */
-};
-#endif
-
-/*
- * Instantiate new FixedOffset_type object
- * Skip overhead of calling PyObject_New and PyObject_Init.
- * Directly allocate object.
- */
-static PyObject *new_fixed_offset_ex(int offset, PyTypeObject *type) {
-    FixedOffset *self = (FixedOffset *) (type->tp_alloc(type, 0));
-
-    if (self == NULL) {
-        return NULL;
-    }
-
-    self->offset = offset;
-    return (PyObject *) self;
-}
-
-#define new_fixed_offset(offset) new_fixed_offset_ex(offset, &FixedOffset_type)
 
 static PyObject *dtstruct_to_datetime_obj(date_time_struct *dt) {
-    if ((*dt).ok == 1) {
-        PyObject *offset = new_fixed_offset((*dt).time.offset);
-        PyObject *new_datetime = PyDateTimeAPI->DateTime_FromDateAndTime(
-            (*dt).date.year,
-            (*dt).date.month,
-            (*dt).date.day,
-            (*dt).time.hour,
-            (*dt).time.minute,
-            (*dt).time.second,
-            (*dt).time.fraction,
-            offset,
-            PyDateTimeAPI->DateTimeType
-        );
+    if ((*dt).ok != 1)
+        Py_RETURN_NONE;
 
-        Py_DECREF(offset);
-        if (PyErr_Occurred())
-            return NULL;
+    PyObject *tz = tz_for_offset((*dt).time.offset);
+    if (tz == NULL)
+        return NULL;
 
-        return new_datetime;
-    }
-
-    Py_INCREF(Py_None);
-    return Py_None;
+    PyObject *new_datetime = PyDateTimeAPI->DateTime_FromDateAndTime(
+        (*dt).date.year,
+        (*dt).date.month,
+        (*dt).date.day,
+        (*dt).time.hour,
+        (*dt).time.minute,
+        (*dt).time.second,
+        (*dt).time.fraction,
+        tz,
+        PyDateTimeAPI->DateTimeType
+    );
+    Py_DECREF(tz);
+    return new_datetime;
 }
 
 static void check_timestamp_platform_support(double timestamp) {
@@ -879,11 +777,7 @@ static PyObject *to_rfc3339_string(PyObject *self, PyObject *args) {
     char datetime_string[33] = {0};
     _format_date_time(&dt, datetime_string);
 
-#ifdef _PYTHON3
     return PyUnicode_FromString(datetime_string);
-#else
-    return PyString_FromString(datetime_string);
-#endif
 }
 
 static PyObject *from_timestamp(PyObject *self, PyObject *args, PyObject *kw) {
@@ -962,11 +856,7 @@ static PyObject *utcnow_to_string(PyObject *self) {
     char datetime_string[33] = {0};
     _format_date_time(&dt, datetime_string);
 
-#ifdef _PYTHON3
     return PyUnicode_FromString(datetime_string);
-#else
-    return PyString_FromString(datetime_string);
-#endif
 }
 
 static PyObject *localnow_to_string(PyObject *self) {
@@ -976,16 +866,8 @@ static PyObject *localnow_to_string(PyObject *self) {
     char datetime_string[33] = {0};
     _format_date_time(&dt, datetime_string);
 
-#ifdef _PYTHON3
     return PyUnicode_FromString(datetime_string);
-#else
-    return PyString_FromString(datetime_string);
-#endif
 }
-
-// static PyObject *bench_c(PyObject *self) {
-//     return Py_None;
-// }
 
 static PyMethodDef rfc3339_methods[] = {
     {
@@ -1044,72 +926,37 @@ static PyMethodDef rfc3339_methods[] = {
 };
 
 
-#ifdef _PYTHON3
-static struct PyModuleDef Python3_module = {
+static struct PyModuleDef rfc3339_module = {
     PyModuleDef_HEAD_INIT,
-    "medatetime.rfc3339",
-    NULL,
-    -1,
-    rfc3339_methods,
-    NULL,
-    NULL,
-    NULL,
-    NULL,
+    .m_name = "medatetime.rfc3339",
+    .m_size = -1,
+    .m_methods = rfc3339_methods,
 };
-#endif
 
-PyMODINIT_FUNC
-#ifdef _PYTHON3
-PyInit_rfc3339(void)
-#else
-initrfc3339(void)
-#endif
-{
+PyMODINIT_FUNC PyInit_rfc3339(void) {
     _get_local_utc_offset(); // call once to set local_utc_offset
 
-    PyObject *m;
-    PyObject *version_string;
-
     PyDateTime_IMPORT;
-
-#ifdef _PYTHON3
-    m = PyModule_Create(&Python3_module);
-#else
-    m = Py_InitModule("medatetime.rfc3339", rfc3339_methods);
-#endif
-
-    if (m == NULL)
-#ifdef _PYTHON3
+    if (PyDateTimeAPI == NULL)
         return NULL;
-#else
-        return;
-#endif
 
-#ifdef _PYTHON3
-    version_string = PyUnicode_FromString(RFC3339_VERSION);
-#else
-    version_string = PyString_FromString(RFC3339_VERSION);
-#endif
-    PyModule_AddObject(m, "__version__", version_string);
+    zero_delta = PyDelta_FromDSU(0, 0, 0);
+    if (zero_delta == NULL)
+        return NULL;
 
-    FixedOffset_type.tp_new = PyType_GenericNew;
     FixedOffset_type.tp_base = PyDateTimeAPI->TZInfoType;
-    FixedOffset_type.tp_methods = FixedOffset_methods;
-    FixedOffset_type.tp_members = FixedOffset_members;
-    FixedOffset_type.tp_init = (initproc)FixedOffset_init;
-
     if (PyType_Ready(&FixedOffset_type) < 0)
-#ifdef _PYTHON3
         return NULL;
-#else
-        return;
-#endif
+
+    PyObject *m = PyModule_Create(&rfc3339_module);
+    if (m == NULL)
+        return NULL;
 
     Py_INCREF(&FixedOffset_type);
-    PyModule_AddObject(m, "TZFixedOffset", (PyObject *)&FixedOffset_type);
-
-#ifdef _PYTHON3
+    if (PyModule_AddObject(m, "TZFixedOffset", (PyObject *)&FixedOffset_type) < 0) {
+        Py_DECREF(&FixedOffset_type);
+        Py_DECREF(m);
+        return NULL;
+    }
     return m;
-#endif
 }
-#endif
