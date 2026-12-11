@@ -40,12 +40,9 @@ jobs:
           - name: windows-2025
             os: windows-2025
         python:
-          - version: "3.10"
-            cibuildwheel: "cp310"
-            primary: true
           - version: "3.11"
             cibuildwheel: "cp311"
-            primary: false
+            primary: true
           - version: "3.12"
             cibuildwheel: "cp312"
             primary: false

@@ -11,6 +11,6 @@ email: t.paine154@gmail.com
 github: tkp-forks
 project_description: Fast RFC3339 compliant date-time library
 project_name: medatetime
-python_version_primary: '3.10'
+python_version_primary: '3.11'
 team: Tim Paine
 use_abi3: false
