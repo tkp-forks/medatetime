@@ -1,3 +1,4 @@
+import sys
 import unittest
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone, tzinfo
@@ -97,6 +98,12 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.utcoffset(), timedelta(hours=2))
             self.assertEqual(udt.dst(), NO_DST)
 
+        if sys.platform == "win32":
+            # gmtime() on Windows rejects negative timestamps, and so does the stdlib
+            with self.assertRaises(OSError):
+                medatetime.fromtimestamp(-HOUR, TZ_CEST)
+            return
+
         for t in range(0, DAY * -1, HOUR * -1):
             dt = datetime.fromtimestamp(t, TZ_CEST)
             udt = medatetime.fromtimestamp(t, TZ_CEST)
@@ -134,6 +141,12 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.utcoffset(), timedelta(0))
             self.assertEqual(udt.dst(), NO_DST)
 
+        if sys.platform == "win32":
+            # gmtime() on Windows rejects negative timestamps, and so does the stdlib
+            with self.assertRaises(OSError):
+                medatetime.utcfromtimestamp(-HOUR)
+            return
+
         for t in range(0, DAY * -1, HOUR * -1):
             dt = datetime.fromtimestamp(t, timezone.utc)
             udt = medatetime.utcfromtimestamp(t)
@@ -149,6 +162,15 @@ class Test(unittest.TestCase):
 
             self.assertEqual(udt.utcoffset(), timedelta(0))
             self.assertEqual(udt.dst(), NO_DST)
+
+    def test_timestamp_out_of_range(self):
+        t = 1e17
+        with self.assertRaises(OSError):
+            medatetime.utcfromtimestamp(t)
+        with self.assertRaises(OSError):
+            medatetime.fromtimestamp(t, medatetime.TZFixedOffset(60))
+        with self.assertRaises(OSError):
+            medatetime.fromtimestamp(t)
 
     def test_broken_from_string(self):
         invalid = [

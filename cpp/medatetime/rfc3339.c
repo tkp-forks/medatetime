@@ -395,6 +395,8 @@ static void _timestamp_to_date_time(double timestamp, date_time_struct *now,
 
     struct tm *ts = NULL;
     ts = gmtime(&t);
+    if (ts == NULL)
+        return; // leave (*now).ok unset, caller raises OSError
 
     (*now).date.year = (*ts).tm_year + 1900;
     (*now).date.month = (*ts).tm_mon + 1;
@@ -434,6 +436,8 @@ static void _local_timestamp_to_date_time(double timestamp, date_time_struct *no
 
     struct tm *ts = NULL;
     ts = localtime(&t);
+    if (ts == NULL)
+        return; // leave (*now).ok unset, caller raises OSError
 
     (*now).date.year = (*ts).tm_year + 1900;
     (*now).date.month = (*ts).tm_mon + 1;
@@ -914,6 +918,11 @@ static PyObject *from_timestamp(PyObject *self, PyObject *args, PyObject *kw) {
         _local_timestamp_to_date_time(timestamp, &dt);
     }
 
+    if (!dt.ok) {
+        PyErr_SetFromErrno(PyExc_OSError);
+        return NULL;
+    }
+
     check_date_time_struct(&dt);
     if(PyErr_Occurred())
         return NULL;
@@ -933,6 +942,11 @@ static PyObject *from_utctimestamp(PyObject *self, PyObject *args) {
 
     date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
     _timestamp_to_date_time(timestamp, &dt, 0);
+
+    if (!dt.ok) {
+        PyErr_SetFromErrno(PyExc_OSError);
+        return NULL;
+    }
 
     check_date_time_struct(&dt);
     if(PyErr_Occurred())
