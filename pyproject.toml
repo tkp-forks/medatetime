@@ -138,7 +138,7 @@ libraries-linux = ["m"]
 
 
 [tool.hatch.build.targets.sdist]
-exclude = ["*.dll", "*.dylib", "*.so", "*.pyd"]
+exclude = ["*.dll", "*.dylib", "*.so", "*.pyd", "cpp/medatetime/fuzz"]
 packages = [
     "medatetime",
     "cpp",
