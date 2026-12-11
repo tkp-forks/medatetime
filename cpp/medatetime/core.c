@@ -1,3 +1,12 @@
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
+#define _POSIX_C_SOURCE 200809L
+#include <time.h>
+#endif
+
+#include <math.h>
 #include <string.h>
 
 #include "core.h"
@@ -163,4 +172,86 @@ void md_format(const md_datetime *dt, char out[32]) {
     write2(out + 27, offset / 60);
     out[29] = ':';
     write2(out + 30, offset % 60);
+}
+
+/* 0001-01-01T00:00:00Z and 9999-12-31T23:59:59Z */
+#define MD_MIN_SEC INT64_C(-62135596800)
+#define MD_MAX_SEC INT64_C(253402300799)
+
+int md_split_timestamp(double ts, int64_t *sec, int32_t *usec) {
+    if (!(ts > -9.2e18 && ts < 9.2e18))
+        return -1;
+
+    int64_t s = (int64_t)ts;
+    double frac = (ts - (double)s) * 1000000.0;
+    int32_t us = frac >= 0.0 ? (int32_t)floor(frac + 0.5) : (int32_t)ceil(frac - 0.5);
+
+    if (us < 0) {
+        s -= 1;
+        us += 1000000;
+    }
+    if (us == 1000000) {
+        s += 1;
+        us = 0;
+    }
+
+    *sec = s;
+    *usec = us;
+    return 0;
+}
+
+static int64_t floor_div(int64_t a, int64_t b) {
+    return a / b - (a % b < 0);
+}
+
+/* Howard Hinnant's civil_from_days, days since 1970-01-01 */
+static void civil_from_days(int64_t z, int *year, int *month, int *day) {
+    z += 719468;
+    int64_t era = floor_div(z, 146097);
+    int64_t doe = z - era * 146097;
+    int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    int64_t mp = (5 * doy + 2) / 153;
+    int64_t m = mp < 10 ? mp + 3 : mp - 9;
+
+    *year = (int)(yoe + era * 400 + (m <= 2));
+    *month = (int)m;
+    *day = (int)(doy - (153 * mp + 2) / 5 + 1);
+}
+
+int md_from_unix(int64_t sec, int32_t usec, int offset_min, md_datetime *out) {
+    /* keeps the shifted value far from int64 overflow */
+    if (sec < MD_MIN_SEC - 86400 || sec > MD_MAX_SEC + 86400)
+        return -1;
+
+    int64_t local = sec + (int64_t)offset_min * 60;
+    if (local < MD_MIN_SEC || local > MD_MAX_SEC)
+        return -1;
+
+    int64_t days = floor_div(local, 86400);
+    int64_t rem = local - days * 86400;
+
+    civil_from_days(days, &out->year, &out->month, &out->day);
+    out->hour = (int)(rem / 3600);
+    out->minute = (int)(rem / 60 % 60);
+    out->second = (int)(rem % 60);
+    out->usec = usec;
+    out->offset = offset_min;
+    return 0;
+}
+
+void md_now(int64_t *sec, int32_t *nsec) {
+#ifdef _WIN32
+    FILETIME ft;
+    GetSystemTimePreciseAsFileTime(&ft);
+    /* 100 ns ticks since 1601-01-01 */
+    uint64_t ticks = (((uint64_t)ft.dwHighDateTime << 32) | ft.dwLowDateTime) - UINT64_C(116444736000000000);
+    *sec = (int64_t)(ticks / 10000000);
+    *nsec = (int32_t)(ticks % 10000000) * 100;
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    *sec = (int64_t)ts.tv_sec;
+    *nsec = (int32_t)ts.tv_nsec;
+#endif
 }

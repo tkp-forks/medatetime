@@ -12,9 +12,6 @@
 #include <string.h>
 #include <time.h>
 
-#ifdef _WIN32
-#include <sys/timeb.h>
-#endif
 
 #define DAY_IN_SECS 86400
 #define HOUR_IN_SECS 3600
@@ -68,67 +65,6 @@ static int _get_local_utc_offset(void) {
     return local_utc_offset;
 }
 
-#if defined(__MACH__)
-#define CLOCK_REALTIME_COARSE CLOCK_REALTIME
-#endif
-
-/* Get current time using clock_gettime(), or ftime() on Windows */
-static double _gettime(void) {
-#ifdef _WIN32
-    struct timeb t;
-    ftime(&t);
-    return ((double)t.time) + ((double)t.millitm * 0.001);
-#else
-    struct timespec ts;
-    clock_gettime(CLOCK_REALTIME_COARSE, &ts);
-    return ((double)ts.tv_sec) + ((double)ts.tv_nsec * 0.000000001);
-#endif
-}
-
-/*
- * Convert positive and negative timestamp double to date_time_struct
- * based on gmtime
- */
-static void _timestamp_to_date_time(double timestamp, date_time_struct *now,
-                                    int offset) {
-    timestamp += (offset * MINUTE_IN_SECS);
-
-    time_t t = (time_t)timestamp;
-    double fraction = (double)((timestamp - (int)timestamp) * 1000000);
-    int usec = fraction >= 0.0 ?\
-        (int)floor(fraction + 0.5) : (int)ceil(fraction - 0.5);
-
-    if (usec < 0) {
-        t -= 1;
-        usec += 1000000;
-    }
-
-    if (usec == 1000000) {
-        t += 1;
-        usec = 0;
-    }
-
-    struct tm *ts = NULL;
-    ts = gmtime(&t);
-    if (ts == NULL)
-        return; // leave (*now).ok unset, caller raises OSError
-
-    (*now).date.year = (*ts).tm_year + 1900;
-    (*now).date.month = (*ts).tm_mon + 1;
-    (*now).date.day = (*ts).tm_mday;
-    (*now).date.wday = (*ts).tm_wday + 1;
-    (*now).date.ok = 1;
-
-    (*now).time.hour = (*ts).tm_hour;
-    (*now).time.minute = (*ts).tm_min;
-    (*now).time.second = (*ts).tm_sec;
-    (*now).time.fraction = (int)usec; // sec fractions in microseconds
-    (*now).time.offset = offset;
-    (*now).time.ok = 1;
-
-    (*now).ok = 1;
-}
-
 /*
  * Convert positive and negative timestamp double to date_time_struct
  * based on localtime
@@ -168,26 +104,6 @@ static void _local_timestamp_to_date_time(double timestamp, date_time_struct *no
     (*now).time.ok = 1;
 
     (*now).ok = 1;
-}
-
-/*
- * Create date-time with current values (time now) with given timezone offset
- * offset = UTC offset in minutes
- */
-#define _now(now, offset) _timestamp_to_date_time(_gettime(), now, offset)
-
-/*
- * Create date-time with current values in UTC
- */
-static void _utcnow(date_time_struct *now) {
-    _now(now, 0);
-}
-
-/*
- * Create date-time with current values in systems local timezone
- */
-static void _localnow(date_time_struct *now) {
-    _now(now, _get_local_utc_offset());
 }
 
 /*
@@ -379,46 +295,6 @@ static PyObject *dtstruct_to_datetime_obj(date_time_struct *dt) {
     return new_datetime;
 }
 
-static void check_timestamp_platform_support(double timestamp) {
-    double diff = timestamp - (double)((time_t)timestamp);
-
-    if (diff <= -1.0 || diff >= 1.0) {
-        PyErr_SetString(
-            PyExc_ValueError, "timestamp out of range for platform time_t"
-        );
-    }
-}
-
-static void check_date_time_struct(date_time_struct *dt) {
-    if ((*dt).ok != 1) {
-        if ((*dt).date.ok != 1) {
-            PyErr_SetString(
-                PyExc_ValueError,
-                "Invalid RFC3339 date-time string. Date invalid."
-            );
-        } else if ((*dt).time.ok != 1) {
-            PyErr_SetString(
-                PyExc_ValueError,
-                "Invalid RFC3339 date-time string. Time invalid."
-            );
-        } else {
-            PyErr_SetString(PyExc_ValueError, "Not supposed to happen!");
-        }
-    }
-}
-
-static PyObject *utcnow(PyObject *self) {
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _utcnow(&dt);
-    return dtstruct_to_datetime_obj(&dt);
-}
-
-static PyObject *localnow(PyObject *self) {
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _localnow(&dt);
-    return dtstruct_to_datetime_obj(&dt);
-}
-
 static PyObject *datetime_from_md(const md_datetime *dt) {
     PyObject *tz = tz_for_offset(dt->offset);
     if (tz == NULL)
@@ -429,6 +305,33 @@ static PyObject *datetime_from_md(const md_datetime *dt) {
     );
     Py_DECREF(tz);
     return result;
+}
+
+/* UTC now; cannot fail for any clock value inside years 1..9999 */
+static void utc_now(md_datetime *dt) {
+    int64_t sec;
+    int32_t nsec;
+    md_now(&sec, &nsec);
+    md_from_unix(sec, nsec / 1000, 0, dt);
+}
+
+static PyObject *utcnow(PyObject *self, PyObject *Py_UNUSED(ignored)) {
+    md_datetime dt;
+    utc_now(&dt);
+    return datetime_from_md(&dt);
+}
+
+static void local_now(md_datetime *dt) {
+    int64_t sec;
+    int32_t nsec;
+    md_now(&sec, &nsec);
+    md_from_unix(sec, nsec / 1000, _get_local_utc_offset(), dt);
+}
+
+static PyObject *localnow(PyObject *self, PyObject *Py_UNUSED(ignored)) {
+    md_datetime dt;
+    local_now(&dt);
+    return datetime_from_md(&dt);
 }
 
 static PyObject *from_rfc3339_string(PyObject *self, PyObject *arg) {
@@ -467,16 +370,6 @@ static PyObject *format_to_str(const md_datetime *dt) {
     return result;
 }
 
-/* date_time_struct from the old timestamp code, until it is replaced */
-static PyObject *format_dtstruct(const date_time_struct *dt) {
-    md_datetime md = {
-        (int)dt->date.year, (int)dt->date.month, (int)dt->date.day,
-        (int)dt->time.hour, (int)dt->time.minute, (int)dt->time.second,
-        (int)dt->time.fraction, dt->time.offset
-    };
-    return format_to_str(&md);
-}
-
 static PyObject *to_rfc3339_string(PyObject *self, PyObject *obj) {
     if (!PyDateTime_Check(obj)) {
         PyErr_SetString(PyExc_ValueError, "Expected a datetime object.");
@@ -506,85 +399,104 @@ static PyObject *to_rfc3339_string(PyObject *self, PyObject *obj) {
     return format_to_str(&dt);
 }
 
-static PyObject *from_timestamp(PyObject *self, PyObject *args, PyObject *kw) {
-    double timestamp;
-    PyObject *tz = Py_None;
-    static char *keywords[] = {"timestamp", "tz", NULL};
+static int split_timestamp(PyObject *obj, int64_t *sec, int32_t *usec) {
+    double ts = PyFloat_AsDouble(obj);
+    if (ts == -1.0 && PyErr_Occurred())
+        return -1;
+    if (md_split_timestamp(ts, sec, usec) < 0) {
+        PyErr_SetString(PyExc_ValueError, "timestamp out of range for platform time_t");
+        return -1;
+    }
+    return 0;
+}
 
-    if (!PyArg_ParseTupleAndKeywords(args, kw, "d|O",
-                                     keywords, &timestamp, &tz))
+static PyObject *datetime_from_unix(int64_t sec, int32_t usec, int offset) {
+    md_datetime dt;
+    if (md_from_unix(sec, usec, offset, &dt) < 0) {
+        PyErr_SetString(PyExc_OSError, "timestamp out of range for datetime");
         return NULL;
+    }
+    return datetime_from_md(&dt);
+}
 
-    check_timestamp_platform_support(timestamp);
-    if(PyErr_Occurred())
+static PyObject *from_timestamp(PyObject *self, PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames) {
+    PyObject *timestamp = NULL, *tz = NULL;
+
+    if (nargs > 2) {
+        PyErr_Format(PyExc_TypeError, "from_timestamp() takes at most 2 arguments (%zd given)", nargs);
         return NULL;
+    }
+    if (nargs > 0)
+        timestamp = args[0];
+    if (nargs > 1)
+        tz = args[1];
 
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
+    Py_ssize_t nkw = kwnames == NULL ? 0 : PyTuple_GET_SIZE(kwnames);
+    for (Py_ssize_t i = 0; i < nkw; i++) {
+        PyObject *key = PyTuple_GET_ITEM(kwnames, i);
+        PyObject **slot;
+        if (PyUnicode_CompareWithASCIIString(key, "timestamp") == 0) {
+            slot = &timestamp;
+        } else if (PyUnicode_CompareWithASCIIString(key, "tz") == 0) {
+            slot = &tz;
+        } else {
+            PyErr_Format(PyExc_TypeError, "from_timestamp() got an unexpected keyword argument '%U'", key);
+            return NULL;
+        }
+        if (*slot != NULL) {
+            PyErr_Format(PyExc_TypeError, "from_timestamp() got multiple values for argument '%U'", key);
+            return NULL;
+        }
+        *slot = args[nargs + i];
+    }
+
+    if (timestamp == NULL) {
+        PyErr_SetString(PyExc_TypeError, "from_timestamp() missing required argument 'timestamp' (pos 1)");
+        return NULL;
+    }
+
+    int64_t sec;
+    int32_t usec;
+    if (split_timestamp(timestamp, &sec, &usec) < 0)
+        return NULL;
 
     // TODO: Support all tzinfo subclasses by calling utcoffset()
-    if (tz && tz != Py_None) {
+    if (tz != NULL && tz != Py_None) {
         if (Py_TYPE(tz) != &FixedOffset_type) {
-            PyErr_Format(PyExc_TypeError, "tz must be of type TZFixedOffset.");
+            PyErr_SetString(PyExc_TypeError, "tz must be of type TZFixedOffset.");
             return NULL;
-        } else {
-            // Call gmtime based timestamp to datetime convertsion, offset provided
-            _timestamp_to_date_time(
-                timestamp, &dt, ((FixedOffset *)tz)->offset
-            );
         }
-    } else {
-        // Call localtime based timestamp to datetime convertsion, no offset
-        // provided, account for daylight saving
-        _local_timestamp_to_date_time(timestamp, &dt);
+        return datetime_from_unix(sec, usec, ((FixedOffset *)tz)->offset);
     }
 
+    // localtime based conversion, accounts for daylight saving
+    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
+    _local_timestamp_to_date_time(PyFloat_AsDouble(timestamp), &dt);
     if (!dt.ok) {
         PyErr_SetFromErrno(PyExc_OSError);
         return NULL;
     }
-
-    check_date_time_struct(&dt);
-    if(PyErr_Occurred())
-        return NULL;
-
     return dtstruct_to_datetime_obj(&dt);
 }
 
-static PyObject *from_utctimestamp(PyObject *self, PyObject *args) {
-    double timestamp;
-
-    if (!PyArg_ParseTuple(args, "d", &timestamp))
+static PyObject *from_utctimestamp(PyObject *self, PyObject *arg) {
+    int64_t sec;
+    int32_t usec;
+    if (split_timestamp(arg, &sec, &usec) < 0)
         return NULL;
-
-    check_timestamp_platform_support(timestamp);
-    if(PyErr_Occurred())
-        return NULL;
-
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _timestamp_to_date_time(timestamp, &dt, 0);
-
-    if (!dt.ok) {
-        PyErr_SetFromErrno(PyExc_OSError);
-        return NULL;
-    }
-
-    check_date_time_struct(&dt);
-    if(PyErr_Occurred())
-        return NULL;
-
-    return dtstruct_to_datetime_obj(&dt);
+    return datetime_from_unix(sec, usec, 0);
 }
 
-static PyObject *utcnow_to_string(PyObject *self) {
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _utcnow(&dt);
-    return format_dtstruct(&dt);
+static PyObject *utcnow_to_string(PyObject *self, PyObject *Py_UNUSED(ignored)) {
+    md_datetime dt;
+    utc_now(&dt);
+    return format_to_str(&dt);
 }
 
-static PyObject *localnow_to_string(PyObject *self) {
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _localnow(&dt);
-    return format_dtstruct(&dt);
+static PyObject *localnow_to_string(PyObject *self, PyObject *Py_UNUSED(ignored)) {
+    md_datetime dt;
+    local_now(&dt);
+    return format_to_str(&dt);
 }
 
 static PyMethodDef rfc3339_methods[] = {
@@ -604,14 +516,14 @@ static PyMethodDef rfc3339_methods[] = {
     },
     {
         "from_timestamp",
-        (PyCFunction) from_timestamp,
-        METH_VARARGS | METH_KEYWORDS,
+        (PyCFunction)(void (*)(void)) from_timestamp,
+        METH_FASTCALL | METH_KEYWORDS,
         PyDoc_STR("timestamp[, tz] -> tz's local time from POSIX timestamp.")
     },
     {
         "from_utctimestamp",
         (PyCFunction)from_utctimestamp,
-        METH_VARARGS,
+        METH_O,
         PyDoc_STR(
             "timestamp -> UTC datetime from a POSIX timestamp (like time.time())."
         )
