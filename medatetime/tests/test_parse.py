@@ -43,7 +43,8 @@ def expected(s):
 @st.composite
 def valid_strings(draw):
     dt = draw(st.datetimes())
-    s = dt.strftime("%Y-%m-%d") + draw(st.sampled_from("Tt")) + dt.strftime("%H:%M:%S")
+    # strftime("%Y") does not zero-pad years before 1000 on glibc
+    s = f"{dt.year:04d}-{dt.month:02d}-{dt.day:02d}{draw(st.sampled_from('Tt'))}{dt.hour:02d}:{dt.minute:02d}:{dt.second:02d}"
     digits = draw(st.integers(0, 6))
     if digits:
         s += "." + f"{dt.microsecond:06d}"[:digits]
