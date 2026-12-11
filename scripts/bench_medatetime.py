@@ -34,7 +34,7 @@ def benchmark_format():
 
 def benchmark_utcnow():
     def datetime_utcnow():
-        datetime.utcnow()
+        datetime.utcnow()  # ty: ignore[deprecated]
 
     def medatetime_utcnow():
         medatetime.utcnow()
@@ -54,7 +54,7 @@ def benchmark_now():
 
 def benchmark_utcnow_to_string():
     def datetime_utcnow_to_string():
-        datetime.utcnow().strftime(DATE_TIME_FORMAT)
+        datetime.utcnow().strftime(DATE_TIME_FORMAT)  # ty: ignore[deprecated]
 
     def medatetime_utcnow_to_string():
         medatetime.utcnow_to_string()
@@ -84,7 +84,7 @@ def benchmark_fromtimestamp():
 
 def benchmark_utcfromtimestamp():
     def datetime_utcfromtimestamp():
-        datetime.utcfromtimestamp(TIME)
+        datetime.utcfromtimestamp(TIME)  # ty: ignore[deprecated]
 
     def medatetime_utcfromtimestamp():
         medatetime.utcfromtimestamp(TIME)

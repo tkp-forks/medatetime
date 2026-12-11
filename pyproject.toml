@@ -1,0 +1,186 @@
+[build-system]
+requires = [
+    "hatchling",
+    "hatch-cpp",
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "medatetime"
+authors = [
+    {name = "Tim Paine", email = "t.paine154@gmail.com"},
+]
+description = "Fast RFC3339 compliant date-time library"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+version = "0.0.17"
+requires-python = ">=3.10"
+keywords = []
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+develop = [
+    "build",
+    "bump-my-version",
+    "check-dist",
+    "cibuildwheel",
+    "codespell",
+    "hatch-cpp",
+    "hatchling",
+    "mdformat",
+    "mdformat-myst",
+    "mdformat-tables>=1",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "twine",
+    "ty",
+    "uv",
+    "wheel",
+]
+
+[project.scripts]
+
+[project.urls]
+Repository = "https://github.com/tkp-forks/medatetime"
+Homepage = "https://github.com/tkp-forks/medatetime"
+
+[tool.bumpversion]
+current_version = "0.0.17"
+commit = true
+tag = true
+commit_args = "-s"
+
+[[tool.bumpversion.files]]
+filename = "medatetime/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[tool.cibuildwheel]
+build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+test-command = "pytest -vvv {project}/medatetime/tests"
+test-extras = "develop"
+
+[tool.cibuildwheel.linux]
+manylinux-aarch64-image = "manylinux_2_28"
+manylinux-x86_64-image = "manylinux_2_28"
+skip = "*i686* *musllinux*"
+
+[tool.cibuildwheel.macos]
+environment = {MACOSX_DEPLOYMENT_TARGET="11.0"}
+archs = "arm64"
+
+[tool.cibuildwheel.windows]
+archs = "AMD64"
+skip = "*win32 *arm64"
+
+
+[tool.coverage.run]
+branch = true
+omit = [
+    "medatetime/tests/integration/*",
+    # PyPy fallback, not imported on CPython
+    "medatetime/_pure.py",
+]
+
+[tool.coverage.report]
+exclude_also = [
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
+]
+ignore_errors = true
+fail_under = 50
+
+[tool.hatch.build.sources]
+src = "/"
+
+[tool.hatch.build.hooks.hatch-cpp]
+verbose = true
+
+[[tool.hatch.build.hooks.hatch-cpp.libraries]]
+name = "medatetime/rfc3339"
+language = "c"
+binding = "cpython"
+sources = ["cpp/medatetime/rfc3339.c"]
+define-macros = ["_PYTHON3"]
+define-macros-linux = ["HAVE_CLOCKGETTIME"]
+define-macros-darwin = ["HAVE_CLOCKGETTIME"]
+define-macros-win32 = ["HAVE_FTIME"]
+extra-compile-args-linux = ["-Ofast", "-std=c99"]
+extra-compile-args-darwin = ["-Ofast", "-std=c99"]
+libraries-linux = ["m"]
+
+
+[tool.hatch.build.targets.sdist]
+exclude = ["*.dll", "*.dylib", "*.so", "*.pyd"]
+packages = [
+    "medatetime",
+    "cpp",
+]
+
+
+[tool.hatch.build.targets.wheel]
+artifacts = [
+    "medatetime/*.dll",
+    "medatetime/*.dylib",
+    "medatetime/*.so",
+    "medatetime/*.pyd",
+]
+packages = [
+    "medatetime",
+]
+
+[tool.pytest.ini_options]
+addopts = [
+    "-vvv",
+    "--junitxml=junit.xml",
+]
+testpaths = "medatetime/tests"
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+extend-select = [
+    "I",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+default-section = "third-party"
+known-first-party = [
+    "medatetime",
+]
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "first-party",
+    "local-folder",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "F401",
+    "F403",
+]
