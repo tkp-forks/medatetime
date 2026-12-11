@@ -15,7 +15,18 @@ readme = "README.md"
 license = { text = "Apache-2.0" }
 version = "0.1.0"
 requires-python = ">=3.11"
-keywords = []
+keywords = [
+    "datetime",
+    "rfc3339",
+    "iso8601",
+    "timestamp",
+    "timezone",
+    "parser",
+    "formatting",
+    "performance",
+    "c-extension",
+    "udatetime",
+]
 
 classifiers = [
     "Development Status :: 5 - Production/Stable",
