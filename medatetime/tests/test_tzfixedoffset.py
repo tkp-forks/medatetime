@@ -79,3 +79,10 @@ def test_fromtimestamp_out_of_cache_range_offset():
     assert dt.utcoffset() == timedelta(minutes=1439)
     with pytest.raises(ValueError):
         fromtimestamp(0, TZFixedOffset(5000)).utcoffset()
+
+
+def test_init_refuses_cached_instance():
+    tz = from_string("2016-07-18T12:58:26+02:00").tzinfo
+    with pytest.raises(TypeError):
+        tz.__init__(7)
+    assert from_string("2016-07-18T12:58:26+02:00").utcoffset() == timedelta(hours=2)

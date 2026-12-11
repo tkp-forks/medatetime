@@ -60,6 +60,10 @@ static int FixedOffset_init(FixedOffset *self, PyObject *args, PyObject *kwargs)
     static char *keywords[] = {"offset", NULL};
     int offset = 0;
 
+    if (self->cached) {
+        PyErr_SetString(PyExc_TypeError, "cannot modify a shared TZFixedOffset");
+        return -1;
+    }
     if (!PyArg_ParseTupleAndKeywords(args, kwargs, "|i", keywords, &offset))
         return -1;
 
