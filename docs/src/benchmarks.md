@@ -6,7 +6,11 @@ against the closest standard library call:
 | Operation          | `datetime`                        | `medatetime`                     |
 | ------------------ | --------------------------------- | -------------------------------- |
 | `parse`            | `datetime.fromisoformat(s)`       | `medatetime.from_string(s)`      |
+| `parse_z`          | `datetime.fromisoformat(s)`       | `medatetime.from_string(s)`      |
+| `parse_seconds`    | `datetime.fromisoformat(s)`       | `medatetime.from_string(s)`      |
+| `parse_naive`      | `datetime.fromisoformat(s)`       | `medatetime.from_string(s)`      |
 | `format`           | `dt.isoformat()`                  | `medatetime.to_string(dt)`       |
+| `format_negative`  | `dt.isoformat()`                  | `medatetime.to_string(dt)`       |
 | `utcnow`           | `datetime.now(UTC)`               | `medatetime.utcnow()`            |
 | `now`              | `datetime.now(local)`             | `medatetime.now()`               |
 | `utcnow_to_string` | `datetime.now(UTC).isoformat()`   | `medatetime.utcnow_to_string()`  |
@@ -14,7 +18,11 @@ against the closest standard library call:
 | `fromtimestamp`    | `datetime.fromtimestamp(t)`       | `medatetime.fromtimestamp(t)`    |
 | `utcfromtimestamp` | `datetime.fromtimestamp(t, UTC)`  | `medatetime.utcfromtimestamp(t)` |
 
-`local` is the machine's current UTC offset as a fixed-offset timezone.
+`parse` reads `2016-07-18T12:58:26.485897+02:00`. `parse_z` reads the same
+time ending in `Z`, `parse_seconds` reads `2016-07-18T12:58:26Z`, and
+`parse_naive` reads the same time with no offset. `format` writes a datetime
+with a `+02:00` offset and `format_negative` one with `-02:30`. `local` is the
+machine's current UTC offset as a fixed-offset timezone.
 
 ## Comparison with the standard library
 

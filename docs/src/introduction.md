@@ -22,6 +22,9 @@ thus return a fixed offset from UTC all year round.
 | CPython |   Yes   |          Yes          | C              |
 | PyPy    |   Yes   |          Yes          | Pure Python    |
 
+The PyPy implementation is the original pure Python code from `udatetime`. It
+does not include the behavior changes listed in the README.
+
 ```python
 >>> medatetime.from_string("2016-07-15T12:33:20.123000+02:00")
 datetime.datetime(2016, 7, 15, 12, 33, 20, 123000, tzinfo=+02:00)
@@ -104,7 +107,11 @@ date-time       = full-date "T" full-time
 
 ## Why in C?
 
-The Python `datetime` library is flexible but painfully slow, when it comes to
-parsing and formatting. High performance applications like web services or
-logging benefit from fast underlying libraries. Restricting the input format
-to one standard allows for optimization and results in speed improvements.
+Since Python 3.11, `datetime.fromisoformat` is written in C, so the standard
+library is no longer slow at parsing. `medatetime` is faster because it does
+less work for each call. It parses a string in one pass over its UTF-8 buffer
+without copying it, reuses one tzinfo object for each UTC offset instead of
+creating a `timedelta` and a `timezone` for every result, and writes formatted
+strings directly into the new `str`. Accepting a single format is what allows
+one pass over a fixed layout. See [Benchmarks](benchmarks.md) for the
+measurements.
