@@ -28,6 +28,6 @@ else:
         utcnow_to_string,
     )
 
-__version__ = "0.0.17"
+__version__ = "0.1.0"
 
 __all__ = ["TZFixedOffset", "from_string", "fromtimestamp", "now", "now_to_string", "to_string", "utcfromtimestamp", "utcnow", "utcnow_to_string"]
