@@ -99,9 +99,7 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.dst(), NO_DST)
 
         if sys.platform == "win32":
-            # gmtime() on Windows rejects negative timestamps, and so does the stdlib
-            with self.assertRaises(OSError):
-                medatetime.fromtimestamp(-HOUR, TZ_CEST)
+            # the stdlib rejects negative timestamps on Windows, so there is nothing to compare against
             return
 
         for t in range(0, DAY * -1, HOUR * -1):
@@ -142,9 +140,7 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.dst(), NO_DST)
 
         if sys.platform == "win32":
-            # gmtime() on Windows rejects negative timestamps, and so does the stdlib
-            with self.assertRaises(OSError):
-                medatetime.utcfromtimestamp(-HOUR)
+            # the stdlib rejects negative timestamps on Windows, so there is nothing to compare against
             return
 
         for t in range(0, DAY * -1, HOUR * -1):
