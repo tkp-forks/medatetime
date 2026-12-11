@@ -1,0 +1,15 @@
+medatetime
+==========
+
+.. py:module:: medatetime
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/medatetime/_pure/index
+
+

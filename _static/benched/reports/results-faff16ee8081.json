@@ -1,0 +1,2306 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T15:21:53.305605+00:00",
+  "source_run_ids": [
+    "4875892396114d4c8039ed31f470f878",
+    "898dbd8ef359428f90395d64164b41f2",
+    "e41699ea67c643a9a5c070c472ec1ef1"
+  ],
+  "runs": [
+    {
+      "run_id": "4875892396114d4c8039ed31f470f878",
+      "started_at": "2026-12-11T00:53:11.504086+00:00",
+      "status": "success",
+      "suite": {
+        "name": "medatetime",
+        "repository": "https://github.com/tkp-forks/medatetime",
+        "version": "0.0.17",
+        "revision": "95e87e9b0c28ffc001d6d0a4067eba340e4e912e",
+        "branch": "tkp/docs-benchmarks",
+        "dirty": false,
+        "labels": {}
+      },
+      "subject": {
+        "name": "medatetime",
+        "repository": "https://github.com/tkp-forks/medatetime",
+        "version": "0.0.17",
+        "revision": "95e87e9b0c28ffc001d6d0a4067eba340e4e912e",
+        "branch": "tkp/docs-benchmarks",
+        "dirty": false,
+        "labels": {}
+      },
+      "machine": {
+        "id": "mbp-m5",
+        "fingerprint": "4947e1f640c8e065b0bdc2b3f1c521f706461fb493daa642d995091105a41e96",
+        "metadata": {
+          "architecture": "arm64",
+          "cpu_count": 18,
+          "memory_gib": 64.0,
+          "processor": "arm",
+          "release": "27.2.0",
+          "system": "Darwin"
+        },
+        "labels": {}
+      },
+      "environment": {
+        "fingerprint": "b0cc41a2a5a13625ab6df9f3a7946309ffaaf92e11e280739090afb57e062d56",
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "platform": "Darwin",
+        "architecture": "arm64",
+        "labels": {}
+      }
+    },
+    {
+      "run_id": "898dbd8ef359428f90395d64164b41f2",
+      "started_at": "2026-12-11T15:20:44.737135+00:00",
+      "status": "success",
+      "suite": {
+        "name": "medatetime",
+        "repository": "https://github.com/tkp-forks/medatetime",
+        "version": "0.0.17",
+        "revision": "7b43dc6c703ad132f9be90f46349b83c0dbc0389",
+        "branch": "tkp/fast-core",
+        "dirty": false,
+        "labels": {}
+      },
+      "subject": {
+        "name": "medatetime",
+        "repository": "https://github.com/tkp-forks/medatetime",
+        "version": "0.0.17",
+        "revision": "7b43dc6c703ad132f9be90f46349b83c0dbc0389",
+        "branch": "tkp/fast-core",
+        "dirty": false,
+        "labels": {}
+      },
+      "machine": {
+        "id": "mbp-m5",
+        "fingerprint": "4947e1f640c8e065b0bdc2b3f1c521f706461fb493daa642d995091105a41e96",
+        "metadata": {
+          "architecture": "arm64",
+          "cpu_count": 18,
+          "memory_gib": 64.0,
+          "processor": "arm",
+          "release": "27.2.0",
+          "system": "Darwin"
+        },
+        "labels": {}
+      },
+      "environment": {
+        "fingerprint": "b0cc41a2a5a13625ab6df9f3a7946309ffaaf92e11e280739090afb57e062d56",
+        "python_implementation": "CPython",
+        "python_version": "3.14.10",
+        "platform": "Darwin",
+        "architecture": "arm64",
+        "labels": {}
+      }
+    },
+    {
+      "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+      "started_at": "2026-12-11T15:21:21.168327+00:00",
+      "status": "success",
+      "suite": {
+        "name": "medatetime",
+        "repository": "https://github.com/tkp-forks/medatetime",
+        "version": "0.0.17",
+        "revision": "7b43dc6c703ad132f9be90f46349b83c0dbc0389",
+        "branch": "tkp/fast-core",
+        "dirty": false,
+        "labels": {}
+      },
+      "subject": {
+        "name": "medatetime",
+        "repository": "https://github.com/tkp-forks/medatetime",
+        "version": "0.0.17",
+        "revision": "7b43dc6c703ad132f9be90f46349b83c0dbc0389",
+        "branch": "tkp/fast-core",
+        "dirty": false,
+        "labels": {}
+      },
+      "machine": {
+        "id": "mbp-m5",
+        "fingerprint": "4947e1f640c8e065b0bdc2b3f1c521f706461fb493daa642d995091105a41e96",
+        "metadata": {
+          "architecture": "arm64",
+          "cpu_count": 18,
+          "memory_gib": 64.0,
+          "processor": "arm",
+          "release": "27.2.0",
+          "system": "Darwin"
+        },
+        "labels": {}
+      },
+      "environment": {
+        "fingerprint": "d6c272b2e1f0664775df4d9352e9a779829a56cf1a8c444cd5ed7cadcdf48b52",
+        "python_implementation": "CPython",
+        "python_version": "3.11.15",
+        "platform": "Darwin",
+        "architecture": "arm64",
+        "labels": {}
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-datetime]",
+      "name": "test_rfc3339[format-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "format",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 4.998873919248581e-07,
+            "mean": 4.916110956039144e-07,
+            "min": 4.1583552956581116e-07,
+            "max": 1.858314499258995e-05,
+            "ops": 2034128.2142372332,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.3268888615644897e-07,
+            "mean": 4.3561368117310794e-07,
+            "min": 3.9099429089289447e-07,
+            "max": 3.060934921869865e-06,
+            "ops": 2295612.014083211,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 3.92851818885122e-07,
+            "mean": 3.9519609154302986e-07,
+            "min": 3.719968455178397e-07,
+            "max": 1.7470613654170717e-06,
+            "ops": 2530389.3975657406,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-datetime]",
+      "name": "test_rfc3339[format-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "format",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format_negative%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-datetime]",
+      "name": "test_rfc3339[format_negative-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.3748877942562103e-07,
+            "mean": 4.4002192384893933e-07,
+            "min": 3.958314967652162e-07,
+            "max": 3.5347572217384973e-06,
+            "ops": 2272614.035348163,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.03835796392881e-07,
+            "mean": 4.082686745692851e-07,
+            "min": 3.8460040321716895e-07,
+            "max": 0.000129621780405824,
+            "ops": 2449367.4442577586,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format_negative%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-datetime]",
+      "name": "test_rfc3339[format_negative-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22fromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-datetime]",
+      "name": "test_rfc3339[fromtimestamp-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 3.748573362827301e-07,
+            "mean": 3.712306211720651e-07,
+            "min": 2.9080547392368317e-07,
+            "max": 1.2458069249987602e-05,
+            "ops": 2693743.303940708,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 3.2549723982810974e-07,
+            "mean": 3.267259311447119e-07,
+            "min": 2.9687362257391214e-07,
+            "max": 1.7812562873587012e-06,
+            "ops": 3060669.2174582393,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 3.1123978688436396e-07,
+            "mean": 3.130407371171942e-07,
+            "min": 2.989956342122134e-07,
+            "max": 1.4068860122386148e-06,
+            "ops": 3194472.4166176375,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22fromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-datetime]",
+      "name": "test_rfc3339[fromtimestamp-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-datetime]",
+      "name": "test_rfc3339[now-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "now",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 1.1082971468567848e-07,
+            "mean": 1.1581243772889969e-07,
+            "min": 1.0665971785783768e-07,
+            "max": 1.5312479808926582e-06,
+            "ops": 8634651.161914548,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 1.154211349785328e-07,
+            "mean": 1.1616101568624089e-07,
+            "min": 1.0541174560785294e-07,
+            "max": 3.845803439617157e-07,
+            "ops": 8608740.153418344,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 1.1167023330926895e-07,
+            "mean": 1.1262203492059078e-07,
+            "min": 1.0791933164000511e-07,
+            "max": 6.15408644080162e-07,
+            "ops": 8879257.071718527,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-datetime]",
+      "name": "test_rfc3339[now-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "now",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-datetime]",
+      "name": "test_rfc3339[now_to_string-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 5.830079317092896e-07,
+            "mean": 5.783380179740423e-07,
+            "min": 4.998873919248581e-07,
+            "max": 2.2791093215346336e-05,
+            "ops": 1729092.6221711456,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 5.417037755250931e-07,
+            "mean": 5.465993355491103e-07,
+            "min": 4.874775186181068e-07,
+            "max": 3.541586920619011e-06,
+            "ops": 1829493.6253360175,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.999932240356099e-07,
+            "mean": 5.070593114104109e-07,
+            "min": 4.772604866461321e-07,
+            "max": 7.458369840275157e-06,
+            "ops": 1972155.8750575155,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-datetime]",
+      "name": "test_rfc3339[now_to_string-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-datetime]",
+      "name": "test_rfc3339[parse-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 9.37492586672306e-08,
+            "mean": 9.628651009590547e-08,
+            "min": 8.33394005894661e-08,
+            "max": 1.1295895092189312e-06,
+            "ops": 10385670.838043226,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 9.416835382580757e-08,
+            "mean": 9.603227407760189e-08,
+            "min": 8.499948307871818e-08,
+            "max": 5.308398976922035e-07,
+            "ops": 10413165.882044181,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 7.458962500095368e-08,
+            "mean": 7.509329133437686e-08,
+            "min": 7.082941010594368e-08,
+            "max": 2.720905467867851e-07,
+            "ops": 13316768.811574163,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-datetime]",
+      "name": "test_rfc3339[parse-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_naive%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-datetime]",
+      "name": "test_rfc3339[parse_naive-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 6.875023245811462e-08,
+            "mean": 7.08873993461938e-08,
+            "min": 6.292015314102173e-08,
+            "max": 4.27919439971447e-07,
+            "ops": 14106879.490899162,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 5.7909637689590454e-08,
+            "mean": 5.812516425451163e-08,
+            "min": 5.4999254643917083e-08,
+            "max": 2.9250048100948333e-07,
+            "ops": 17204252.458039887,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_naive%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-datetime]",
+      "name": "test_rfc3339[parse_naive-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_seconds%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-datetime]",
+      "name": "test_rfc3339[parse_seconds-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 6.58305361866951e-08,
+            "mean": 6.640734651540608e-08,
+            "min": 6.040791049599647e-08,
+            "max": 5.195802077651024e-07,
+            "ops": 15058574.878729817,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 5.4580159485340115e-08,
+            "mean": 5.476503445474152e-08,
+            "min": 5.207955837249756e-08,
+            "max": 2.591591328382492e-07,
+            "ops": 18259825.99949672,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_seconds%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-datetime]",
+      "name": "test_rfc3339[parse_seconds-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_z%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-datetime]",
+      "name": "test_rfc3339[parse_z-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 6.958842277526855e-08,
+            "mean": 7.089567735847376e-08,
+            "min": 6.374903023242951e-08,
+            "max": 2.8791837394237516e-07,
+            "ops": 14105232.32528895,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 5.9579033404588696e-08,
+            "mean": 5.978964804957934e-08,
+            "min": 5.540903657674789e-08,
+            "max": 2.8416048735380174e-07,
+            "ops": 16725303.33629862,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_z%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-datetime]",
+      "name": "test_rfc3339[parse_z-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcfromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-datetime]",
+      "name": "test_rfc3339[utcfromtimestamp-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 1.249994200311209e-07,
+            "mean": 1.295971676312887e-07,
+            "min": 1.1841889078679838e-07,
+            "max": 1.542105363976014e-05,
+            "ops": 7716218.018321641,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 1.2416858226060866e-07,
+            "mean": 1.2495448482206088e-07,
+            "min": 1.1709053069353103e-07,
+            "max": 3.616581670939922e-07,
+            "ops": 8002914.0324497465,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 1.2124888598918915e-07,
+            "mean": 1.2179396592476904e-07,
+            "min": 1.158309169113636e-07,
+            "max": 3.487500362098217e-07,
+            "ops": 8210587.383430499,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcfromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-datetime]",
+      "name": "test_rfc3339[utcfromtimestamp-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-datetime]",
+      "name": "test_rfc3339[utcnow-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 1.25030055642128e-07,
+            "mean": 1.39216654066756e-07,
+            "min": 8.288770914077759e-08,
+            "max": 1.333397813141346e-05,
+            "ops": 7183048.656811479,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 1.0999850928783417e-07,
+            "mean": 1.1061027879718125e-07,
+            "min": 1.0124873369932175e-07,
+            "max": 3.341701813042164e-07,
+            "ops": 9040751.102649635,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 1.0792165994644165e-07,
+            "mean": 1.0885257055954518e-07,
+            "min": 1.0458054021000862e-07,
+            "max": 4.679197445511818e-07,
+            "ops": 9186737.574127933,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-datetime]",
+      "name": "test_rfc3339[utcnow-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-datetime]",
+      "name": "test_rfc3339[utcnow_to_string-datetime]",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 5.830079317092896e-07,
+            "mean": 5.714219555767397e-07,
+            "min": 4.998873919248581e-07,
+            "max": 1.7666956409811974e-05,
+            "ops": 1750020.2612808144,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 5.37489540874958e-07,
+            "mean": 5.540413484193433e-07,
+            "min": 5.082925781607628e-07,
+            "max": 0.00019289578776806592,
+            "ops": 1804919.439411802,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.924579777500846e-07,
+            "mean": 4.963206015935462e-07,
+            "min": 4.696405746720054e-07,
+            "max": 4.549172114242207e-06,
+            "ops": 2014826.7003032244,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-datetime]",
+      "name": "test_rfc3339[utcnow_to_string-datetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-medatetime]",
+      "name": "test_rfc3339[format-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "format",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 2.1017520971920178e-07,
+            "mean": 2.1511170323343048e-07,
+            "min": 1.9021251279374826e-07,
+            "max": 4.094215514867202e-06,
+            "ops": 4648747.53427451,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 3.9232813202551685e-08,
+            "mean": 3.943878046100635e-08,
+            "min": 3.52763917541852e-08,
+            "max": 1.9981627808000049e-07,
+            "ops": 25355753.608778883,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 3.6278815597903975e-08,
+            "mean": 3.6870004612161636e-08,
+            "min": 3.2876637213084165e-08,
+            "max": 1.6581659921172524e-07,
+            "ops": 27122318.277947105,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-medatetime]",
+      "name": "test_rfc3339[format-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "format",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format_negative%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-medatetime]",
+      "name": "test_rfc3339[format_negative-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 3.919315834840139e-08,
+            "mean": 3.9854510594244856e-08,
+            "min": 3.579900496535831e-08,
+            "max": 2.2240741937248797e-06,
+            "ops": 25091262.822943904,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 3.6278815597903975e-08,
+            "mean": 3.647736122323558e-08,
+            "min": 3.3163319842345046e-08,
+            "max": 1.9614318651812418e-07,
+            "ops": 27414263.70950099,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format_negative%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-medatetime]",
+      "name": "test_rfc3339[format_negative-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22fromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-medatetime]",
+      "name": "test_rfc3339[fromtimestamp-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 2.498272806406021e-07,
+            "mean": 2.4184234991849023e-07,
+            "min": 1.6577541828155518e-07,
+            "max": 1.7415964975953102e-05,
+            "ops": 4134925.0879220976,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 1.833285205066204e-07,
+            "mean": 1.8413545022580847e-07,
+            "min": 1.6584061086177825e-07,
+            "max": 3.7290854379534724e-07,
+            "ops": 5430784.777041481,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 1.791701652109623e-07,
+            "mean": 1.8024178747807413e-07,
+            "min": 1.708301715552807e-07,
+            "max": 4.833401180803775e-07,
+            "ops": 5548102.9898334555,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22fromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-medatetime]",
+      "name": "test_rfc3339[fromtimestamp-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-medatetime]",
+      "name": "test_rfc3339[now-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "now",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 7.04149715602398e-08,
+            "mean": 7.274953752740022e-08,
+            "min": 6.833462975919247e-08,
+            "max": 7.143744733184576e-07,
+            "ops": 13745791.849513302,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.373560082321325e-08,
+            "mean": 4.5139502304566485e-08,
+            "min": 4.1322628698073144e-08,
+            "max": 1.6012398356741125e-07,
+            "ops": 22153545.097878408,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 3.861263394355774e-08,
+            "mean": 3.900302082225603e-08,
+            "min": 3.277324140071869e-08,
+            "max": 3.2861406604448957e-07,
+            "ops": 25639039.718421444,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-medatetime]",
+      "name": "test_rfc3339[now-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "now",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-medatetime]",
+      "name": "test_rfc3339[now_to_string-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 2.1739295967247174e-07,
+            "mean": 2.2436780188915919e-07,
+            "min": 2.0290684440861578e-07,
+            "max": 4.817002817340519e-06,
+            "ops": 4456967.495246996,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.1672959923744204e-08,
+            "mean": 4.3118410669457725e-08,
+            "min": 3.9000064134597776e-08,
+            "max": 5.7133287191390994e-06,
+            "ops": 23191949.435843535,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.088708563991215e-08,
+            "mean": 3.973828681086167e-08,
+            "min": 3.130921388264769e-08,
+            "max": 1.7805615011949716e-07,
+            "ops": 25164648.007089395,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-medatetime]",
+      "name": "test_rfc3339[now_to_string-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-medatetime]",
+      "name": "test_rfc3339[parse-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 2.5420449674129485e-07,
+            "mean": 2.6308170000483007e-07,
+            "min": 2.416549250483513e-07,
+            "max": 3.7729041650891304e-06,
+            "ops": 3801100.5705894423,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.8230436665040476e-08,
+            "mean": 4.878369347465121e-08,
+            "min": 4.359322634560091e-08,
+            "max": 9.945921461891245e-07,
+            "ops": 20498652.90580378,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.340157223244508e-08,
+            "mean": 4.374271410976804e-08,
+            "min": 4.131579771637916e-08,
+            "max": 6.493083977450927e-07,
+            "ops": 22860949.997085534,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-medatetime]",
+      "name": "test_rfc3339[parse-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_naive%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-medatetime]",
+      "name": "test_rfc3339[parse_naive-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.6591528437354345e-08,
+            "mean": 4.7303422604680085e-08,
+            "min": 4.242597655816512e-08,
+            "max": 3.1211794438687237e-07,
+            "ops": 21140119.360011436,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.199964384878835e-08,
+            "mean": 4.21443656884442e-08,
+            "min": 3.9984907714589946e-08,
+            "max": 4.435480091600649e-07,
+            "ops": 23727964.19319716,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_naive%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-medatetime]",
+      "name": "test_rfc3339[parse_naive-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_seconds%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-medatetime]",
+      "name": "test_rfc3339[parse_seconds-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.4162202085185257e-08,
+            "mean": 4.4606468571385185e-08,
+            "min": 4.023791123659183e-08,
+            "max": 3.600437353309403e-07,
+            "ops": 22418273.22419993,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.036701284348965e-08,
+            "mean": 4.0647748545858075e-08,
+            "min": 3.8406142266467214e-08,
+            "max": 1.975931809283793e-07,
+            "ops": 24601608.595167764,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_seconds%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-medatetime]",
+      "name": "test_rfc3339[parse_seconds-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_z%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-medatetime]",
+      "name": "test_rfc3339[parse_z-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.655144571721017e-08,
+            "mean": 4.699885510954738e-08,
+            "min": 4.279259424488824e-08,
+            "max": 3.277017894360396e-07,
+            "ops": 21277114.04180268,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.2342733530724635e-08,
+            "mean": 4.276738950986887e-08,
+            "min": 4.029496893530986e-08,
+            "max": 1.7718526488933408e-06,
+            "ops": 23382301.596146267,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_z%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-medatetime]",
+      "name": "test_rfc3339[parse_z-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcfromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-medatetime]",
+      "name": "test_rfc3339[utcfromtimestamp-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 9.041978046298028e-08,
+            "mean": 9.205181521335796e-08,
+            "min": 8.66700429469347e-08,
+            "max": 6.445846520364284e-07,
+            "ops": 10863446.828095645,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.991805097004315e-08,
+            "mean": 5.04938554131554e-08,
+            "min": 4.429865192185651e-08,
+            "max": 2.6313428607609896e-07,
+            "ops": 19804389.89690348,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.372254136155863e-08,
+            "mean": 4.41030297831274e-08,
+            "min": 3.9615561483336274e-08,
+            "max": 3.16598147275995e-07,
+            "ops": 22674179.18717234,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcfromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-medatetime]",
+      "name": "test_rfc3339[utcfromtimestamp-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-medatetime]",
+      "name": "test_rfc3339[utcnow-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 8.405186235904694e-08,
+            "mean": 1.0811612619431488e-07,
+            "min": 4.0978193283081055e-08,
+            "max": 8.458038792014122e-06,
+            "ops": 9249314.003377447,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.985694041741746e-08,
+            "mean": 5.0396089776312964e-08,
+            "min": 4.091998562216759e-08,
+            "max": 3.1212610857827325e-07,
+            "ops": 19842809.32188547,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.2743199775295876e-08,
+            "mean": 4.268642894623772e-08,
+            "min": 3.2256808011762555e-08,
+            "max": 1.9542602521757926e-07,
+            "ops": 23426649.28142086,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-medatetime]",
+      "name": "test_rfc3339[utcnow-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-medatetime]",
+      "name": "test_rfc3339[utcnow_to_string-medatetime]",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": 2.1972862834280188e-07,
+            "mean": 2.2805053861455253e-07,
+            "min": 2.0454172044992447e-07,
+            "max": 6.221594627607953e-06,
+            "ops": 4384992.932159588,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": 4.74589836338292e-08,
+            "mean": 4.758701527195248e-08,
+            "min": 4.3843022507169975e-08,
+            "max": 2.188344850488331e-07,
+            "ops": 21014135.7739113,
+            "peak_memory": null,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": 4.1163046703194124e-08,
+            "mean": 4.113910925255823e-08,
+            "min": 3.030326104525364e-08,
+            "max": 1.542905176227743e-07,
+            "ops": 24307769.861056957,
+            "peak_memory": null,
+            "value": null
+          }
+        }
+      ]
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-medatetime]",
+      "name": "test_rfc3339[utcnow_to_string-medatetime] peak memory",
+      "group": null,
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "series": [
+        {
+          "run_id": "4875892396114d4c8039ed31f470f878",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 349388800.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "898dbd8ef359428f90395d64164b41f2",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 638058496.0,
+            "value": null
+          }
+        },
+        {
+          "run_id": "e41699ea67c643a9a5c070c472ec1ef1",
+          "metrics": {
+            "median": null,
+            "mean": null,
+            "min": null,
+            "max": null,
+            "ops": null,
+            "peak_memory": 846643200.0,
+            "value": null
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

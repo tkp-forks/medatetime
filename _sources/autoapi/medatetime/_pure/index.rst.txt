@@ -1,0 +1,144 @@
+medatetime._pure
+================
+
+.. py:module:: medatetime._pure
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   medatetime._pure.DATE_TIME_FORMAT
+   medatetime._pure.local_utc_offset
+   medatetime._pure.local_timezone
+   medatetime._pure.utc_timezone
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   medatetime._pure.TZFixedOffset
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   medatetime._pure._timestamp_to_date_time
+   medatetime._pure._format_date_time
+   medatetime._pure._get_local_utc_offset
+   medatetime._pure.utcnow
+   medatetime._pure.now
+   medatetime._pure.from_rfc3339_string
+   medatetime._pure.to_rfc3339_string
+   medatetime._pure.from_timestamp
+   medatetime._pure.from_utctimestamp
+   medatetime._pure.utcnow_to_string
+   medatetime._pure.now_to_string
+
+
+Module Contents
+---------------
+
+.. py:data:: DATE_TIME_FORMAT
+   :value: '%Y-%m-%dT%H:%M:%S.%f'
+
+
+.. py:class:: TZFixedOffset(offset=0)
+
+   Bases: :py:obj:`datetime.tzinfo`
+
+
+   Abstract base class for time zone info classes.
+
+   Subclasses must override the tzname(), utcoffset() and dst() methods.
+
+
+   .. py:attribute:: offset
+      :value: 0
+
+
+
+   .. py:method:: __deepcopy__(memo)
+
+
+   .. py:method:: utcoffset(dt=None)
+
+      datetime -> timedelta, positive for east of UTC, negative for west of UTC
+
+
+
+   .. py:method:: dst(dt=None)
+
+      datetime -> DST offset as timedelta, positive for east of UTC.
+
+      Return 0 if DST not in effect.  utcoffset() must include the DST
+      offset.
+
+
+
+   .. py:method:: tzname(dt=None)
+
+      datetime -> string name of time zone.
+
+
+
+   .. py:method:: __repr__()
+
+
+.. py:function:: _timestamp_to_date_time(timestamp, tzinfo)
+
+.. py:function:: _format_date_time(date_time)
+
+.. py:function:: _get_local_utc_offset()
+
+.. py:data:: local_utc_offset
+
+.. py:data:: local_timezone
+
+.. py:data:: utc_timezone
+
+.. py:function:: utcnow()
+
+   datetime aware object in UTC with current date and time.
+
+
+.. py:function:: now()
+
+   datetime aware object in local timezone with current date and time.
+
+
+.. py:function:: from_rfc3339_string(rfc3339_string)
+
+   Parse RFC3339 compliant date-time string.
+
+
+.. py:function:: to_rfc3339_string(date_time)
+
+   Serialize date_time to RFC3339 compliant date-time string.
+
+
+.. py:function:: from_timestamp(timestamp, tz=None)
+
+   timestamp[, tz] -> tz's local time from POSIX timestamp.
+
+
+.. py:function:: from_utctimestamp(timestamp)
+
+   timestamp -> UTC datetime from a POSIX timestamp (like time.time()).
+
+
+.. py:function:: utcnow_to_string()
+
+   Current UTC date and time RFC3339 compliant date-time string.
+
+
+.. py:function:: now_to_string()
+
+   Local date and time RFC3339 compliant date-time string.
+
+
