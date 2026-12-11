@@ -92,6 +92,18 @@ coverage: coverage-py  ## run all tests and collect test coverage
 # alias
 tests: test
 
+FUZZ_SECONDS ?= 60
+.PHONY: fuzz
+fuzz:  ## fuzz the parser under ASan and UBSan
+	python -c "import json, pathlib; d = pathlib.Path('build/fuzz-corpus'); d.mkdir(parents=True, exist_ok=True); [(d / str(i)).write_bytes(c['input'].encode()) for i, c in enumerate(json.load(open('medatetime/tests/corpus.json', encoding='utf-8')))]"
+ifeq ($(shell uname),Darwin)
+	clang -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=all cpp/medatetime/fuzz/driver.c cpp/medatetime/fuzz/fuzz_parse.c cpp/medatetime/core.c -o build/fuzz_parse
+	./build/fuzz_parse build/fuzz-corpus 2000000
+else
+	clang -g -O1 -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all cpp/medatetime/fuzz/fuzz_parse.c cpp/medatetime/core.c -o build/fuzz_parse
+	./build/fuzz_parse build/fuzz-corpus -max_total_time=$(FUZZ_SECONDS)
+endif
+
 ##############
 # BENCHMARKS #
 ##############

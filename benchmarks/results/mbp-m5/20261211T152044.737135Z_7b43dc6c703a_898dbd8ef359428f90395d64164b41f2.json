@@ -1,0 +1,1740 @@
+{
+  "schema_version": 1,
+  "run_id": "898dbd8ef359428f90395d64164b41f2",
+  "started_at": "2026-12-11T15:20:44.737135+00:00",
+  "ended_at": "2026-12-11T15:21:16.446838+00:00",
+  "status": "success",
+  "exit_code": 0,
+  "suite": {
+    "name": "medatetime",
+    "repository": "https://github.com/tkp-forks/medatetime",
+    "version": "0.0.17",
+    "revision": "7b43dc6c703ad132f9be90f46349b83c0dbc0389",
+    "branch": "tkp/fast-core",
+    "dirty": false,
+    "labels": {}
+  },
+  "subject": {
+    "name": "medatetime",
+    "repository": "https://github.com/tkp-forks/medatetime",
+    "version": "0.0.17",
+    "revision": "7b43dc6c703ad132f9be90f46349b83c0dbc0389",
+    "branch": "tkp/fast-core",
+    "dirty": false,
+    "labels": {}
+  },
+  "machine": {
+    "id": "mbp-m5",
+    "fingerprint": "4947e1f640c8e065b0bdc2b3f1c521f706461fb493daa642d995091105a41e96",
+    "metadata": {
+      "system": "Darwin",
+      "release": "27.2.0",
+      "architecture": "arm64",
+      "processor": "arm",
+      "cpu_count": 18,
+      "memory_gib": 64.0
+    },
+    "labels": {}
+  },
+  "environment": {
+    "fingerprint": "b0cc41a2a5a13625ab6df9f3a7946309ffaaf92e11e280739090afb57e062d56",
+    "python_implementation": "CPython",
+    "python_version": "3.14.10",
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "labels": {}
+  },
+  "tool": {
+    "benched": "0.7.2",
+    "pytest": "9.0.3",
+    "pytest_benchmark": "5.3.1"
+  },
+  "measurements": [
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-datetime]",
+      "name": "test_rfc3339[parse-datetime]",
+      "group": null,
+      "parameter_id": "parse-datetime",
+      "parameters": {
+        "operation": "parse",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 8.499948307871818e-08,
+        "max": 5.308398976922035e-07,
+        "mean": 9.603227407760189e-08,
+        "stddev": 6.356025582971611e-09,
+        "rounds": 114286,
+        "median": 9.416835382580757e-08,
+        "iqr": 7.0780515670776314e-09,
+        "q1": 9.250128641724587e-08,
+        "q3": 9.95793379843235e-08,
+        "iqr_outliers": 786,
+        "stddev_outliers": 7756,
+        "outliers": "7756;786",
+        "ld15iqr": 8.499948307871818e-08,
+        "hd15iqr": 1.100008375942707e-07,
+        "ops": 10413165.882044181,
+        "total": 0.01097514447523281,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-datetime]",
+      "name": "test_rfc3339[parse-datetime] peak memory",
+      "group": null,
+      "parameter_id": "parse-datetime",
+      "parameters": {
+        "operation": "parse",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-medatetime]",
+      "name": "test_rfc3339[parse-medatetime]",
+      "group": null,
+      "parameter_id": "parse-medatetime",
+      "parameters": {
+        "operation": "parse",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.359322634560091e-08,
+        "max": 9.945921461891245e-07,
+        "mean": 4.878369347465121e-08,
+        "stddev": 4.811770763274535e-09,
+        "rounds": 198327,
+        "median": 4.8230436665040476e-08,
+        "iqr": 1.1663090575624346e-09,
+        "q1": 4.7833762235111663e-08,
+        "q3": 4.90000712926741e-08,
+        "iqr_outliers": 9207,
+        "stddev_outliers": 6779,
+        "outliers": "6779;9207",
+        "ld15iqr": 4.6294492979844413e-08,
+        "hd15iqr": 5.0547963905113714e-08,
+        "ops": 20498652.90580378,
+        "total": 0.00967512357574715,
+        "iterations": 108
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse-medatetime]",
+      "name": "test_rfc3339[parse-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "parse-medatetime",
+      "parameters": {
+        "operation": "parse",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_z%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-datetime]",
+      "name": "test_rfc3339[parse_z-datetime]",
+      "group": null,
+      "parameter_id": "parse_z-datetime",
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 6.374903023242951e-08,
+        "max": 2.8791837394237516e-07,
+        "mean": 7.089567735847376e-08,
+        "stddev": 5.865205643276515e-09,
+        "rounds": 147235,
+        "median": 6.958842277526855e-08,
+        "iqr": 1.250300556421281e-09,
+        "q1": 6.916932761669159e-08,
+        "q3": 7.041962817311287e-08,
+        "iqr_outliers": 11410,
+        "stddev_outliers": 6780,
+        "outliers": "6780;11410",
+        "ld15iqr": 6.749993190169335e-08,
+        "hd15iqr": 7.209135219454765e-08,
+        "ops": 14105232.32528895,
+        "total": 0.010438325055874885,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_z%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-datetime]",
+      "name": "test_rfc3339[parse_z-datetime] peak memory",
+      "group": null,
+      "parameter_id": "parse_z-datetime",
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_z%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-medatetime]",
+      "name": "test_rfc3339[parse_z-medatetime]",
+      "group": null,
+      "parameter_id": "parse_z-medatetime",
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.279259424488824e-08,
+        "max": 3.277017894360396e-07,
+        "mean": 4.699885510954738e-08,
+        "stddev": 3.0103896519814717e-09,
+        "rounds": 195129,
+        "median": 4.655144571721017e-08,
+        "iqr": 1.1284944710430826e-09,
+        "q1": 4.616968736455247e-08,
+        "q3": 4.729818183559555e-08,
+        "iqr_outliers": 10309,
+        "stddev_outliers": 6326,
+        "outliers": "6326;10309",
+        "ld15iqr": 4.466572726095045e-08,
+        "hd15iqr": 4.8802141939197574e-08,
+        "ops": 21277114.04180268,
+        "total": 0.00917083959867087,
+        "iterations": 111
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_z%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_z-medatetime]",
+      "name": "test_rfc3339[parse_z-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "parse_z-medatetime",
+      "parameters": {
+        "operation": "parse_z",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_seconds%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-datetime]",
+      "name": "test_rfc3339[parse_seconds-datetime]",
+      "group": null,
+      "parameter_id": "parse_seconds-datetime",
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 6.040791049599647e-08,
+        "max": 5.195802077651024e-07,
+        "mean": 6.640734651540608e-08,
+        "stddev": 5.389135374288215e-09,
+        "rounds": 155841,
+        "median": 6.58305361866951e-08,
+        "iqr": 1.2409873306751214e-09,
+        "q1": 6.541842594742776e-08,
+        "q3": 6.665941327810288e-08,
+        "iqr_outliers": 6880,
+        "stddev_outliers": 2076,
+        "outliers": "2076;6880",
+        "ld15iqr": 6.374903023242951e-08,
+        "hd15iqr": 6.834045052528381e-08,
+        "ops": 15058574.878729817,
+        "total": 0.0103489872883074,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_seconds%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-datetime]",
+      "name": "test_rfc3339[parse_seconds-datetime] peak memory",
+      "group": null,
+      "parameter_id": "parse_seconds-datetime",
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_seconds%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-medatetime]",
+      "name": "test_rfc3339[parse_seconds-medatetime]",
+      "group": null,
+      "parameter_id": "parse_seconds-medatetime",
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.023791123659183e-08,
+        "max": 3.600437353309403e-07,
+        "mean": 4.4606468571385185e-08,
+        "stddev": 4.902610190922854e-09,
+        "rounds": 198382,
+        "median": 4.4162202085185257e-08,
+        "iqr": 1.0686329542062225e-09,
+        "q1": 4.345376012671707e-08,
+        "q3": 4.4522393080923294e-08,
+        "iqr_outliers": 5656,
+        "stddev_outliers": 2818,
+        "outliers": "2818;5656",
+        "ld15iqr": 4.201697615476755e-08,
+        "hd15iqr": 4.594126700336098e-08,
+        "ops": 22418273.22419993,
+        "total": 0.008849120448128535,
+        "iterations": 117
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_seconds%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_seconds-medatetime]",
+      "name": "test_rfc3339[parse_seconds-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "parse_seconds-medatetime",
+      "parameters": {
+        "operation": "parse_seconds",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_naive%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-datetime]",
+      "name": "test_rfc3339[parse_naive-datetime]",
+      "group": null,
+      "parameter_id": "parse_naive-datetime",
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 6.292015314102173e-08,
+        "max": 4.27919439971447e-07,
+        "mean": 7.08873993461938e-08,
+        "stddev": 7.576822680648095e-09,
+        "rounds": 148149,
+        "median": 6.875023245811462e-08,
+        "iqr": 2.0791776478290574e-09,
+        "q1": 6.833113729953766e-08,
+        "q3": 7.041031494736672e-08,
+        "iqr_outliers": 17125,
+        "stddev_outliers": 13643,
+        "outliers": "13643;17125",
+        "ld15iqr": 6.54091127216816e-08,
+        "hd15iqr": 7.334165275096893e-08,
+        "ops": 14106879.490899162,
+        "total": 0.010501897325739265,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22parse_naive%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-datetime]",
+      "name": "test_rfc3339[parse_naive-datetime] peak memory",
+      "group": null,
+      "parameter_id": "parse_naive-datetime",
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_naive%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-medatetime]",
+      "name": "test_rfc3339[parse_naive-medatetime]",
+      "group": null,
+      "parameter_id": "parse_naive-medatetime",
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.242597655816512e-08,
+        "max": 3.1211794438687237e-07,
+        "mean": 4.7303422604680085e-08,
+        "stddev": 4.8591587464303244e-09,
+        "rounds": 193537,
+        "median": 4.6591528437354345e-08,
+        "iqr": 1.890161498026416e-09,
+        "q1": 4.5838003808801825e-08,
+        "q3": 4.772816530682824e-08,
+        "iqr_outliers": 3615,
+        "stddev_outliers": 2036,
+        "outliers": "2036;3615",
+        "ld15iqr": 4.3181617828932677e-08,
+        "hd15iqr": 5.0382434644482356e-08,
+        "ops": 21140119.360011436,
+        "total": 0.00915496250064197,
+        "iterations": 110
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22parse_naive%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[parse_naive-medatetime]",
+      "name": "test_rfc3339[parse_naive-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "parse_naive-medatetime",
+      "parameters": {
+        "operation": "parse_naive",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-datetime]",
+      "name": "test_rfc3339[format-datetime]",
+      "group": null,
+      "parameter_id": "format-datetime",
+      "parameters": {
+        "operation": "format",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 3.9099429089289447e-07,
+        "max": 3.060934921869865e-06,
+        "mean": 4.3561368117310794e-07,
+        "stddev": 3.916282465285689e-08,
+        "rounds": 184603,
+        "median": 4.3268888615644897e-07,
+        "iqr": 9.635606637367803e-09,
+        "q1": 4.2944716719480664e-07,
+        "q3": 4.3908277383217444e-07,
+        "iqr_outliers": 3366,
+        "stddev_outliers": 1662,
+        "outliers": "1662;3366",
+        "ld15iqr": 4.1660566169482013e-07,
+        "hd15iqr": 4.5192427933216095e-07,
+        "ops": 2295612.014083211,
+        "total": 0.08041559238559924,
+        "iterations": 13
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-datetime]",
+      "name": "test_rfc3339[format-datetime] peak memory",
+      "group": null,
+      "parameter_id": "format-datetime",
+      "parameters": {
+        "operation": "format",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-medatetime]",
+      "name": "test_rfc3339[format-medatetime]",
+      "group": null,
+      "parameter_id": "format-medatetime",
+      "parameters": {
+        "operation": "format",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 3.52763917541852e-08,
+        "max": 1.9981627808000049e-07,
+        "mean": 3.943878046100635e-08,
+        "stddev": 3.771295903463007e-09,
+        "rounds": 195120,
+        "median": 3.9232813202551685e-08,
+        "iqr": 1.5261453868698907e-09,
+        "q1": 3.832188455292778e-08,
+        "q3": 3.984802993979767e-08,
+        "iqr_outliers": 4994,
+        "stddev_outliers": 1789,
+        "outliers": "1789;4994",
+        "ld15iqr": 3.618901989755839e-08,
+        "hd15iqr": 4.197239712642057e-08,
+        "ops": 25355753.608778883,
+        "total": 0.00769529484355156,
+        "iterations": 137
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format-medatetime]",
+      "name": "test_rfc3339[format-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "format-medatetime",
+      "parameters": {
+        "operation": "format",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format_negative%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-datetime]",
+      "name": "test_rfc3339[format_negative-datetime]",
+      "group": null,
+      "parameter_id": "format_negative-datetime",
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 3.958314967652162e-07,
+        "max": 3.5347572217384973e-06,
+        "mean": 4.4002192384893933e-07,
+        "stddev": 3.65657395259813e-08,
+        "rounds": 196693,
+        "median": 4.3748877942562103e-07,
+        "iqr": 7.004321863253894e-09,
+        "q1": 4.33996319770813e-07,
+        "q3": 4.410006416340669e-07,
+        "iqr_outliers": 15677,
+        "stddev_outliers": 4148,
+        "outliers": "4148;15677",
+        "ld15iqr": 4.235771484673023e-07,
+        "hd15iqr": 4.5141981293757755e-07,
+        "ops": 2272614.035348163,
+        "total": 0.08654923226761942,
+        "iterations": 12
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22format_negative%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-datetime]",
+      "name": "test_rfc3339[format_negative-datetime] peak memory",
+      "group": null,
+      "parameter_id": "format_negative-datetime",
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format_negative%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-medatetime]",
+      "name": "test_rfc3339[format_negative-medatetime]",
+      "group": null,
+      "parameter_id": "format_negative-medatetime",
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 3.579900496535831e-08,
+        "max": 2.2240741937248797e-06,
+        "mean": 3.9854510594244856e-08,
+        "stddev": 9.189458269386205e-09,
+        "rounds": 190473,
+        "median": 3.919315834840139e-08,
+        "iqr": 1.850572449189649e-09,
+        "q1": 3.827390847382722e-08,
+        "q3": 4.012448092301687e-08,
+        "iqr_outliers": 10674,
+        "stddev_outliers": 5918,
+        "outliers": "5918;10674",
+        "ld15iqr": 3.579900496535831e-08,
+        "hd15iqr": 4.289775258964962e-08,
+        "ops": 25091262.822943904,
+        "total": 0.007591208196417601,
+        "iterations": 135
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22format_negative%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[format_negative-medatetime]",
+      "name": "test_rfc3339[format_negative-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "format_negative-medatetime",
+      "parameters": {
+        "operation": "format_negative",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-datetime]",
+      "name": "test_rfc3339[utcnow-datetime]",
+      "group": null,
+      "parameter_id": "utcnow-datetime",
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 1.0124873369932175e-07,
+        "max": 3.341701813042164e-07,
+        "mean": 1.1061027879718125e-07,
+        "stddev": 6.378734321701517e-09,
+        "rounds": 93390,
+        "median": 1.0999850928783417e-07,
+        "iqr": 2.0908191800117535e-09,
+        "q1": 1.0875053703784942e-07,
+        "q3": 1.1084135621786118e-07,
+        "iqr_outliers": 3954,
+        "stddev_outliers": 1678,
+        "outliers": "1678;3954",
+        "ld15iqr": 1.0584015399217605e-07,
+        "hd15iqr": 1.1375173926353455e-07,
+        "ops": 9040751.102649635,
+        "total": 0.010329893936868758,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-datetime]",
+      "name": "test_rfc3339[utcnow-datetime] peak memory",
+      "group": null,
+      "parameter_id": "utcnow-datetime",
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-medatetime]",
+      "name": "test_rfc3339[utcnow-medatetime]",
+      "group": null,
+      "parameter_id": "utcnow-medatetime",
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.091998562216759e-08,
+        "max": 3.1212610857827325e-07,
+        "mean": 5.0396089776312964e-08,
+        "stddev": 4.327949236206953e-09,
+        "rounds": 192014,
+        "median": 4.985694041741746e-08,
+        "iqr": 1.4905318883912923e-09,
+        "q1": 4.947235408638205e-08,
+        "q3": 5.096288597477334e-08,
+        "iqr_outliers": 8122,
+        "stddev_outliers": 3169,
+        "outliers": "3169;8122",
+        "ld15iqr": 4.723967452134405e-08,
+        "hd15iqr": 5.3197644384843963e-08,
+        "ops": 19842809.32188547,
+        "total": 0.009676754782308958,
+        "iterations": 112
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow-medatetime]",
+      "name": "test_rfc3339[utcnow-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "utcnow-medatetime",
+      "parameters": {
+        "operation": "utcnow",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-datetime]",
+      "name": "test_rfc3339[now-datetime]",
+      "group": null,
+      "parameter_id": "now-datetime",
+      "parameters": {
+        "operation": "now",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 1.0541174560785294e-07,
+        "max": 3.845803439617157e-07,
+        "mean": 1.1616101568624089e-07,
+        "stddev": 5.647070381113876e-09,
+        "rounds": 89213,
+        "median": 1.154211349785328e-07,
+        "iqr": 2.9196962714195167e-09,
+        "q1": 1.1417083442211151e-07,
+        "q3": 1.1709053069353103e-07,
+        "iqr_outliers": 2131,
+        "stddev_outliers": 1878,
+        "outliers": "1878;2131",
+        "ld15iqr": 1.1041993275284767e-07,
+        "hd15iqr": 1.2125121429562568e-07,
+        "ops": 8608740.153418344,
+        "total": 0.010363072692416608,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-datetime]",
+      "name": "test_rfc3339[now-datetime] peak memory",
+      "group": null,
+      "parameter_id": "now-datetime",
+      "parameters": {
+        "operation": "now",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-medatetime]",
+      "name": "test_rfc3339[now-medatetime]",
+      "group": null,
+      "parameter_id": "now-medatetime",
+      "parameters": {
+        "operation": "now",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.1322628698073144e-08,
+        "max": 1.6012398356741125e-07,
+        "mean": 4.5139502304566485e-08,
+        "stddev": 3.674461056925171e-09,
+        "rounds": 196738,
+        "median": 4.373560082321325e-08,
+        "iqr": 2.407199464553642e-09,
+        "q1": 4.338731696783019e-08,
+        "q3": 4.579451643238383e-08,
+        "iqr_outliers": 24634,
+        "stddev_outliers": 32044,
+        "outliers": "32044;24634",
+        "ld15iqr": 4.1322628698073144e-08,
+        "hd15iqr": 4.924849168328214e-08,
+        "ops": 22153545.097878408,
+        "total": 0.008880655404395801,
+        "iterations": 121
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now-medatetime]",
+      "name": "test_rfc3339[now-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "now-medatetime",
+      "parameters": {
+        "operation": "now",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-datetime]",
+      "name": "test_rfc3339[utcnow_to_string-datetime]",
+      "group": null,
+      "parameter_id": "utcnow_to_string-datetime",
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 5.082925781607628e-07,
+        "max": 0.00019289578776806592,
+        "mean": 5.540413484193433e-07,
+        "stddev": 4.779348641816903e-07,
+        "rounds": 195129,
+        "median": 5.37489540874958e-07,
+        "iqr": 2.500601112842562e-08,
+        "q1": 5.292007699608803e-07,
+        "q3": 5.542067810893059e-07,
+        "iqr_outliers": 15913,
+        "stddev_outliers": 285,
+        "outliers": "285;15913",
+        "ld15iqr": 5.082925781607628e-07,
+        "hd15iqr": 5.917157977819443e-07,
+        "ops": 1804919.439411802,
+        "total": 0.10810953427571804,
+        "iterations": 10
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcnow_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-datetime]",
+      "name": "test_rfc3339[utcnow_to_string-datetime] peak memory",
+      "group": null,
+      "parameter_id": "utcnow_to_string-datetime",
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-medatetime]",
+      "name": "test_rfc3339[utcnow_to_string-medatetime]",
+      "group": null,
+      "parameter_id": "utcnow_to_string-medatetime",
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.3843022507169975e-08,
+        "max": 2.188344850488331e-07,
+        "mean": 4.758701527195248e-08,
+        "stddev": 2.8382580202421314e-09,
+        "rounds": 187480,
+        "median": 4.74589836338292e-08,
+        "iqr": 3.664551869682634e-10,
+        "q1": 4.710265151832415e-08,
+        "q3": 4.746910670529241e-08,
+        "iqr_outliers": 28227,
+        "stddev_outliers": 2320,
+        "outliers": "2320;28227",
+        "ld15iqr": 4.673822094564852e-08,
+        "hd15iqr": 4.782746343509011e-08,
+        "ops": 21014135.7739113,
+        "total": 0.00892161362318565,
+        "iterations": 115
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcnow_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcnow_to_string-medatetime]",
+      "name": "test_rfc3339[utcnow_to_string-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "utcnow_to_string-medatetime",
+      "parameters": {
+        "operation": "utcnow_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-datetime]",
+      "name": "test_rfc3339[now_to_string-datetime]",
+      "group": null,
+      "parameter_id": "now_to_string-datetime",
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.874775186181068e-07,
+        "max": 3.541586920619011e-06,
+        "mean": 5.465993355491103e-07,
+        "stddev": 3.7368790663193784e-08,
+        "rounds": 190482,
+        "median": 5.417037755250931e-07,
+        "iqr": 1.2503005564212757e-08,
+        "q1": 5.37489540874958e-07,
+        "q3": 5.499925464391708e-07,
+        "iqr_outliers": 7167,
+        "stddev_outliers": 3513,
+        "outliers": "3513;7167",
+        "ld15iqr": 5.207955837249756e-07,
+        "hd15iqr": 5.667097866535187e-07,
+        "ops": 1829493.6253360175,
+        "total": 0.10411733463406563,
+        "iterations": 10
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22now_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-datetime]",
+      "name": "test_rfc3339[now_to_string-datetime] peak memory",
+      "group": null,
+      "parameter_id": "now_to_string-datetime",
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now_to_string%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-medatetime]",
+      "name": "test_rfc3339[now_to_string-medatetime]",
+      "group": null,
+      "parameter_id": "now_to_string-medatetime",
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 3.9000064134597776e-08,
+        "max": 5.7133287191390994e-06,
+        "mean": 4.3118410669457725e-08,
+        "stddev": 1.411425769866222e-08,
+        "rounds": 199999,
+        "median": 4.1672959923744204e-08,
+        "iqr": 1.3280659914016742e-09,
+        "q1": 4.13358211517334e-08,
+        "q3": 4.266388714313507e-08,
+        "iqr_outliers": 31546,
+        "stddev_outliers": 3941,
+        "outliers": "3941;31546",
+        "ld15iqr": 3.9663165807724e-08,
+        "hd15iqr": 4.433654248714447e-08,
+        "ops": 23191949.435843535,
+        "total": 0.008623639015480876,
+        "iterations": 125
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22now_to_string%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[now_to_string-medatetime]",
+      "name": "test_rfc3339[now_to_string-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "now_to_string-medatetime",
+      "parameters": {
+        "operation": "now_to_string",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22fromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-datetime]",
+      "name": "test_rfc3339[fromtimestamp-datetime]",
+      "group": null,
+      "parameter_id": "fromtimestamp-datetime",
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 2.9687362257391214e-07,
+        "max": 1.7812562873587012e-06,
+        "mean": 3.267259311447119e-07,
+        "stddev": 2.5738609707503103e-08,
+        "rounds": 198382,
+        "median": 3.2549723982810974e-07,
+        "iqr": 7.814378477633e-09,
+        "q1": 3.2031675800681114e-07,
+        "q3": 3.2813113648444414e-07,
+        "iqr_outliers": 6692,
+        "stddev_outliers": 1855,
+        "outliers": "1855;6692",
+        "ld15iqr": 3.0986848287284374e-07,
+        "hd15iqr": 3.385648597031832e-07,
+        "ops": 3060669.2174582393,
+        "total": 0.06481654367235024,
+        "iterations": 16
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22fromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-datetime]",
+      "name": "test_rfc3339[fromtimestamp-datetime] peak memory",
+      "group": null,
+      "parameter_id": "fromtimestamp-datetime",
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22fromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-medatetime]",
+      "name": "test_rfc3339[fromtimestamp-medatetime]",
+      "group": null,
+      "parameter_id": "fromtimestamp-medatetime",
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 1.6584061086177825e-07,
+        "max": 3.7290854379534724e-07,
+        "mean": 1.8413545022580847e-07,
+        "stddev": 8.937053323859785e-09,
+        "rounds": 56206,
+        "median": 1.833285205066204e-07,
+        "iqr": 4.160683602094651e-09,
+        "q1": 1.8124934285879136e-07,
+        "q3": 1.85410026460886e-07,
+        "iqr_outliers": 1452,
+        "stddev_outliers": 1098,
+        "outliers": "1098;1452",
+        "ld15iqr": 1.7541926354169845e-07,
+        "hd15iqr": 1.9125174731016158e-07,
+        "ops": 5430784.777041481,
+        "total": 0.01034951711539179,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22fromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[fromtimestamp-medatetime]",
+      "name": "test_rfc3339[fromtimestamp-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "fromtimestamp-medatetime",
+      "parameters": {
+        "operation": "fromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcfromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-datetime]",
+      "name": "test_rfc3339[utcfromtimestamp-datetime]",
+      "group": null,
+      "parameter_id": "utcfromtimestamp-datetime",
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 1.1709053069353103e-07,
+        "max": 3.616581670939922e-07,
+        "mean": 1.2495448482206088e-07,
+        "stddev": 7.771867790385302e-09,
+        "rounds": 82762,
+        "median": 1.2416858226060866e-07,
+        "iqr": 1.6600824892520894e-09,
+        "q1": 1.233397051692009e-07,
+        "q3": 1.24999787658453e-07,
+        "iqr_outliers": 2717,
+        "stddev_outliers": 1097,
+        "outliers": "1097;2717",
+        "ld15iqr": 1.2124888598918915e-07,
+        "hd15iqr": 1.2709060683846474e-07,
+        "ops": 8002914.0324497465,
+        "total": 0.010341483072843403,
+        "iterations": 100
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22datetime%22&operation=%22utcfromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-datetime]",
+      "name": "test_rfc3339[utcfromtimestamp-datetime] peak memory",
+      "group": null,
+      "parameter_id": "utcfromtimestamp-datetime",
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "datetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcfromtimestamp%22",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-medatetime]",
+      "name": "test_rfc3339[utcfromtimestamp-medatetime]",
+      "group": null,
+      "parameter_id": "utcfromtimestamp-medatetime",
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "seconds",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "min": 4.429865192185651e-08,
+        "max": 2.6313428607609896e-07,
+        "mean": 5.04938554131554e-08,
+        "stddev": 5.382972550405096e-09,
+        "rounds": 198337,
+        "median": 4.991805097004315e-08,
+        "iqr": 4.12592681141587e-09,
+        "q1": 4.7675745041520745e-08,
+        "q3": 5.1801671852936615e-08,
+        "iqr_outliers": 6633,
+        "stddev_outliers": 8366,
+        "outliers": "8366;6633",
+        "ld15iqr": 4.429865192185651e-08,
+        "hd15iqr": 5.781121954724595e-08,
+        "ops": 19804389.89690348,
+        "total": 0.010014799801079003,
+        "iterations": 111
+      },
+      "samples": null
+    },
+    {
+      "benchmark_id": "benchmarks/test_rfc3339.py::test_rfc3339|implementation=%22medatetime%22&operation=%22utcfromtimestamp%22:peak-memory",
+      "nodeid": "benchmarks/test_rfc3339.py::test_rfc3339[utcfromtimestamp-medatetime]",
+      "name": "test_rfc3339[utcfromtimestamp-medatetime] peak memory",
+      "group": null,
+      "parameter_id": "utcfromtimestamp-medatetime",
+      "parameters": {
+        "operation": "utcfromtimestamp",
+        "implementation": "medatetime"
+      },
+      "unit": "bytes",
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": 100000
+      },
+      "extra_info": {},
+      "stats": {
+        "peak_memory": 638058496
+      },
+      "samples": null
+    }
+  ],
+  "provenance": {
+    "source_format": "pytest-benchmark",
+    "source_file": null,
+    "source_checksum": null,
+    "warnings": []
+  }
+}
