@@ -33,6 +33,7 @@ dependencies = []
 
 [project.optional-dependencies]
 develop = [
+    "benched[sphinx]>=0.7,<0.8",
     "build",
     "bump-my-version",
     "check-dist",
@@ -44,6 +45,7 @@ develop = [
     "mdformat-myst",
     "mdformat-tables>=1",
     "pytest",
+    "pytest-benchmark",
     "pytest-cov",
     "ruff",
     "twine",
@@ -57,6 +59,11 @@ develop = [
 [project.urls]
 Repository = "https://github.com/tkp-forks/medatetime"
 Homepage = "https://github.com/tkp-forks/medatetime"
+
+[tool.benched]
+benchmark_paths = ["benchmarks"]
+# committed history; the docs embed renders it at build time
+results_dir = "benchmarks/results"
 
 [tool.bumpversion]
 current_version = "0.0.17"
@@ -183,3 +190,14 @@ section-order = [
     "F401",
     "F403",
 ]
+
+[tool.yardang]
+title = "medatetime"
+root = "README.md"
+pages = [
+    "docs/src/introduction.md",
+    "docs/src/benchmarks.md",
+]
+use-autoapi = true
+autoapi-ignore = ["*/tests/*"]
+extensions = ["benched.sphinx"]

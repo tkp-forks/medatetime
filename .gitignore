@@ -161,3 +161,8 @@ AGENTS.md
 HUMANS.md
 .github/hooks/sdlc.json
 .superpowers
+
+# benchmarks/results is committed history; local scratch stays out
+.benchmarks/
+.benched/
+benchmarks/results/.lock

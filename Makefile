@@ -23,8 +23,8 @@ install:  ## install python library
 #########
 .PHONY: lint-py lint-cpp lint-docs lint lints
 lint-py:  ## run python linter with ruff
-	python -m ruff check medatetime
-	python -m ruff format --check medatetime
+	python -m ruff check medatetime benchmarks
+	python -m ruff format --check medatetime benchmarks
 
 lint-cpp:  ## run cpp linter
 	clang-format --dry-run -Werror -i -style=file `find ./cpp -name "*.*pp"`
@@ -40,8 +40,8 @@ lints: lint
 
 .PHONY: fix-py fix-cpp fix format
 fix-py:  ## fix python formatting with ruff
-	python -m ruff check --fix medatetime
-	python -m ruff format medatetime
+	python -m ruff check --fix medatetime benchmarks
+	python -m ruff format medatetime benchmarks
 
 fix-cpp:  ## fix cpp formatting
 	clang-format -i -style=file `find ./cpp -name "*.*pp"`
@@ -91,6 +91,25 @@ coverage: coverage-py  ## run all tests and collect test coverage
 
 # alias
 tests: test
+
+##############
+# BENCHMARKS #
+##############
+.PHONY: benchmark benchmark-quick benchmark-list benchmark-publish benchmark-view
+benchmark:  ## run benchmarks and record results
+	python -m benched run
+
+benchmark-quick:  ## run benchmarks with minimal rounds
+	python -m benched run --quick
+
+benchmark-list:  ## list collected benchmarks
+	python -m benched list
+
+benchmark-publish:  ## generate website of benchmark results
+	python -m benched report --format html --output build/benchmarks
+
+benchmark-view: benchmark-publish  ## view website of benchmark results
+	python -m benched serve build/benchmarks --port 8000 --open
 
 ###########
 # VERSION #
