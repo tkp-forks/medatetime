@@ -1,110 +1,13 @@
-#define _GNU_SOURCE 1
-
 #include <Python.h>
 #include <datetime.h>
 #include <structmember.h>
 
+#include <stdio.h>
+#include <string.h>
+
 #include "core.h"
 
-#include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <time.h>
-
-
-#define DAY_IN_SECS 86400
-#define HOUR_IN_SECS 3600
-#define MINUTE_IN_SECS 60
 #define HOUR_IN_MINS 60
-
-typedef struct {
-    unsigned int year;
-    unsigned int month;
-    unsigned int day;
-    unsigned int wday;
-    char ok;
-} date_struct;
-
-typedef struct {
-    unsigned int hour;
-    unsigned int minute;
-    unsigned int second;
-    unsigned int fraction;
-    int offset; // UTC offset in minutes
-    char ok;
-} time_struct;
-
-typedef struct {
-    date_struct date;
-    time_struct time;
-    char ok;
-} date_time_struct;
-
-static int local_utc_offset; // local's system offset to UTC, init later
-
-/* Get the local time zone's offset to UTC
- *
- * Uses tm_gmtoff in tm struct, which requires a POSIX system.
- * TODO: Cross platform compatibility
- */
-static int _get_local_utc_offset(void) {
-    if (!local_utc_offset) {
-#ifdef HAVE_STRUCT_TM_TM_ZONE
-        struct tm info = {0};
-        time_t n = time(NULL);
-        localtime_r(&n, &info);
-
-        // tm_gmtoff requires POSIX
-        local_utc_offset = (int)info.tm_gmtoff / HOUR_IN_MINS;
-#else
-        local_utc_offset = 0;
-#endif
-    }
-
-    return local_utc_offset;
-}
-
-/*
- * Convert positive and negative timestamp double to date_time_struct
- * based on localtime
- */
-static void _local_timestamp_to_date_time(double timestamp, date_time_struct *now) {
-    time_t t = (time_t)timestamp;
-    double fraction = (double)((timestamp - (int)timestamp) * 1000000);
-    int usec = fraction >= 0.0 ?\
-        (int)floor(fraction + 0.5) : (int)ceil(fraction - 0.5);
-
-    if (usec < 0) {
-        t -= 1;
-        usec += 1000000;
-    }
-
-    if (usec == 1000000) {
-        t += 1;
-        usec = 0;
-    }
-
-    struct tm *ts = NULL;
-    ts = localtime(&t);
-    if (ts == NULL)
-        return; // leave (*now).ok unset, caller raises OSError
-
-    (*now).date.year = (*ts).tm_year + 1900;
-    (*now).date.month = (*ts).tm_mon + 1;
-    (*now).date.day = (*ts).tm_mday;
-    (*now).date.wday = (*ts).tm_wday + 1;
-    (*now).date.ok = 1;
-
-    (*now).time.hour = (*ts).tm_hour;
-    (*now).time.minute = (*ts).tm_min;
-    (*now).time.second = (*ts).tm_sec;
-    (*now).time.fraction = (int)usec; // sec fractions in microseconds
-    (*now).time.offset = 0;
-    (*now).time.ok = 1;
-
-    (*now).ok = 1;
-}
 
 /*
  * CPython binding
@@ -272,29 +175,6 @@ static PyTypeObject FixedOffset_type = {
     .tp_new = PyType_GenericNew,
 };
 
-static PyObject *dtstruct_to_datetime_obj(date_time_struct *dt) {
-    if ((*dt).ok != 1)
-        Py_RETURN_NONE;
-
-    PyObject *tz = tz_for_offset((*dt).time.offset);
-    if (tz == NULL)
-        return NULL;
-
-    PyObject *new_datetime = PyDateTimeAPI->DateTime_FromDateAndTime(
-        (*dt).date.year,
-        (*dt).date.month,
-        (*dt).date.day,
-        (*dt).time.hour,
-        (*dt).time.minute,
-        (*dt).time.second,
-        (*dt).time.fraction,
-        tz,
-        PyDateTimeAPI->DateTimeType
-    );
-    Py_DECREF(tz);
-    return new_datetime;
-}
-
 static PyObject *datetime_from_md(const md_datetime *dt) {
     PyObject *tz = tz_for_offset(dt->offset);
     if (tz == NULL)
@@ -325,7 +205,10 @@ static void local_now(md_datetime *dt) {
     int64_t sec;
     int32_t nsec;
     md_now(&sec, &nsec);
-    md_from_unix(sec, nsec / 1000, _get_local_utc_offset(), dt);
+    int offset;
+    if (md_local_offset_now(sec, &offset) < 0)
+        offset = 0;
+    md_from_unix(sec, nsec / 1000, offset, dt);
 }
 
 static PyObject *localnow(PyObject *self, PyObject *Py_UNUSED(ignored)) {
@@ -469,14 +352,13 @@ static PyObject *from_timestamp(PyObject *self, PyObject *const *args, Py_ssize_
         return datetime_from_unix(sec, usec, ((FixedOffset *)tz)->offset);
     }
 
-    // localtime based conversion, accounts for daylight saving
-    date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
-    _local_timestamp_to_date_time(PyFloat_AsDouble(timestamp), &dt);
-    if (!dt.ok) {
-        PyErr_SetFromErrno(PyExc_OSError);
+    // local time, accounts for daylight saving
+    int offset;
+    if (md_local_offset(sec, &offset) < 0) {
+        PyErr_SetString(PyExc_OSError, "timestamp out of range for platform localtime()");
         return NULL;
     }
-    return dtstruct_to_datetime_obj(&dt);
+    return datetime_from_unix(sec, usec, offset);
 }
 
 static PyObject *from_utctimestamp(PyObject *self, PyObject *arg) {
@@ -564,8 +446,6 @@ static struct PyModuleDef rfc3339_module = {
 };
 
 PyMODINIT_FUNC PyInit_rfc3339(void) {
-    _get_local_utc_offset(); // call once to set local_utc_offset
-
     PyDateTime_IMPORT;
     if (PyDateTimeAPI == NULL)
         return NULL;

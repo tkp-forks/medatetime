@@ -78,7 +78,9 @@ class Test(unittest.TestCase):
             self.assertEqual(udt.second, dt.second)
             self.assertEqual(udt.microsecond, dt.microsecond)
 
-            self.assertEqual(udt.utcoffset(), timedelta(0))
+            # behavior change 1: labeled with the local offset, not +00:00
+            self.assertEqual(udt.utcoffset(), dt.astimezone().utcoffset())
+            self.assertEqual(udt.timestamp(), t)
             self.assertEqual(udt.dst(), NO_DST)
 
         for t in range(0, DAY, HOUR):

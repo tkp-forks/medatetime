@@ -33,4 +33,13 @@ int md_from_unix(int64_t sec, int32_t usec, int offset_min, md_datetime *out);
 /* Current time from the system's precise real-time clock */
 void md_now(int64_t *sec, int32_t *nsec);
 
+/*
+ * Local UTC offset at sec in minutes, rounded half away from zero.
+ * -1 if the C library cannot convert sec.
+ */
+int md_local_offset(int64_t sec, int *offset_min);
+
+/* Same, cached per 15-minute UTC window. Not thread safe: call with the GIL held. */
+int md_local_offset_now(int64_t sec, int *offset_min);
+
 #endif

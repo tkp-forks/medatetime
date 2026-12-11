@@ -255,3 +255,50 @@ void md_now(int64_t *sec, int32_t *nsec) {
     *nsec = (int32_t)ts.tv_nsec;
 #endif
 }
+
+/* Howard Hinnant's days_from_civil, days since 1970-01-01 */
+static int64_t days_from_civil(int64_t y, int m, int d) {
+    y -= m <= 2;
+    int64_t era = floor_div(y, 400);
+    int64_t yoe = y - era * 400;
+    int64_t doy = (153 * (m > 2 ? m - 3 : m + 9) + 2) / 5 + d - 1;
+    int64_t doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + doe - 719468;
+}
+
+int md_local_offset(int64_t sec, int *offset_min) {
+    time_t t = (time_t)sec;
+    struct tm tm;
+#ifdef _WIN32
+    if (localtime_s(&tm, &t) != 0)
+        return -1;
+#else
+    if ((int64_t)t != sec || localtime_r(&t, &tm) == NULL)
+        return -1;
+#endif
+
+    int64_t local = days_from_civil((int64_t)tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday) * 86400
+        + tm.tm_hour * 3600 + tm.tm_min * 60 + tm.tm_sec;
+    int64_t offset = local - sec;
+    *offset_min = (int)(offset >= 0 ? (offset + 30) / 60 : -((-offset + 30) / 60));
+    return 0;
+}
+
+/*
+ * Offsets in use are whole multiples of 15 minutes and transitions happen
+ * on the hour or half hour of local time, so no transition falls inside a
+ * 15-minute UTC window.
+ */
+int md_local_offset_now(int64_t sec, int *offset_min) {
+    static int64_t cached_window = INT64_MIN;
+    static int cached_offset;
+
+    int64_t window = floor_div(sec, 900);
+    if (window != cached_window) {
+        if (md_local_offset(sec, &cached_offset) < 0)
+            return -1;
+        cached_window = window;
+    }
+    *offset_min = cached_offset;
+    return 0;
+}
