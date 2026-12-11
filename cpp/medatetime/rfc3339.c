@@ -191,35 +191,6 @@ static void _localnow(date_time_struct *now) {
 }
 
 /*
- * Create RFC3339 date-time string
- */
-static void _format_date_time(date_time_struct *dt, char* datetime_string) {
-    int offset = (*dt).time.offset;
-    char sign = '+';
-
-    if (offset < 0) {
-        offset = offset * -1;
-        sign = '-';
-    }
-
-    sprintf(
-        datetime_string,
-        "%04d-%02d-%02dT%02d:%02d:%02d.%06d%c%02d:%02d",
-        (*dt).date.year,
-        (*dt).date.month,
-        (*dt).date.day,
-        (*dt).time.hour,
-        (*dt).time.minute,
-        (*dt).time.second,
-        (*dt).time.fraction,
-        sign,
-        offset / HOUR_IN_MINS,
-        offset % HOUR_IN_MINS
-    );
-}
-
-
-/*
  * CPython binding
  */
 
@@ -488,58 +459,51 @@ static PyObject *from_rfc3339_string(PyObject *self, PyObject *arg) {
     }
 }
 
-static PyObject *to_rfc3339_string(PyObject *self, PyObject *args) {
-    PyObject *obj = NULL;
-
-    if (!PyArg_ParseTuple(args, "O", &obj))
+static PyObject *format_to_str(const md_datetime *dt) {
+    PyObject *result = PyUnicode_New(32, 127);
+    if (result == NULL)
         return NULL;
+    md_format(dt, (char *)PyUnicode_1BYTE_DATA(result));
+    return result;
+}
 
+/* date_time_struct from the old timestamp code, until it is replaced */
+static PyObject *format_dtstruct(const date_time_struct *dt) {
+    md_datetime md = {
+        (int)dt->date.year, (int)dt->date.month, (int)dt->date.day,
+        (int)dt->time.hour, (int)dt->time.minute, (int)dt->time.second,
+        (int)dt->time.fraction, dt->time.offset
+    };
+    return format_to_str(&md);
+}
+
+static PyObject *to_rfc3339_string(PyObject *self, PyObject *obj) {
     if (!PyDateTime_Check(obj)) {
         PyErr_SetString(PyExc_ValueError, "Expected a datetime object.");
         return NULL;
     }
 
-    PyDateTime_DateTime *datetime_obj = (PyDateTime_DateTime *)obj;
     int offset = 0;
-
     // TODO: Support all tzinfo subclasses by calling utcoffset()
-    if (datetime_obj->hastzinfo) {
-        if (Py_TYPE(datetime_obj->tzinfo) == &FixedOffset_type) {
-            FixedOffset *tzinfo = (FixedOffset *)datetime_obj->tzinfo;
-            offset = tzinfo->offset;
-        } else {
+    if (((PyDateTime_DateTime *)obj)->hastzinfo) {
+        PyObject *tz = ((PyDateTime_DateTime *)obj)->tzinfo;
+        if (Py_TYPE(tz) != &FixedOffset_type) {
             PyErr_SetString(PyExc_ValueError, "Only TZFixedOffset supported.");
+            return NULL;
+        }
+        offset = ((FixedOffset *)tz)->offset;
+        if (offset < -CACHED_OFFSETS || offset > CACHED_OFFSETS) {
+            PyErr_SetString(PyExc_ValueError, "offset must be strictly between -24:00 and +24:00");
             return NULL;
         }
     }
 
-    date_time_struct dt = {
-        {
-            (datetime_obj->data[0] << 8) | datetime_obj->data[1],
-            datetime_obj->data[2],
-            datetime_obj->data[3],
-            0, // wday, not needed
-            1
-        },
-        {
-            datetime_obj->data[4],
-            datetime_obj->data[5],
-            datetime_obj->data[6],
-            (
-                (datetime_obj->data[7] << 16) |\
-                (datetime_obj->data[8] << 8) |\
-                datetime_obj->data[9]
-            ),
-            offset,
-            1
-        },
-        1
+    md_datetime dt = {
+        PyDateTime_GET_YEAR(obj), PyDateTime_GET_MONTH(obj), PyDateTime_GET_DAY(obj),
+        PyDateTime_DATE_GET_HOUR(obj), PyDateTime_DATE_GET_MINUTE(obj), PyDateTime_DATE_GET_SECOND(obj),
+        PyDateTime_DATE_GET_MICROSECOND(obj), offset
     };
-
-    char datetime_string[33] = {0};
-    _format_date_time(&dt, datetime_string);
-
-    return PyUnicode_FromString(datetime_string);
+    return format_to_str(&dt);
 }
 
 static PyObject *from_timestamp(PyObject *self, PyObject *args, PyObject *kw) {
@@ -614,21 +578,13 @@ static PyObject *from_utctimestamp(PyObject *self, PyObject *args) {
 static PyObject *utcnow_to_string(PyObject *self) {
     date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
     _utcnow(&dt);
-
-    char datetime_string[33] = {0};
-    _format_date_time(&dt, datetime_string);
-
-    return PyUnicode_FromString(datetime_string);
+    return format_dtstruct(&dt);
 }
 
 static PyObject *localnow_to_string(PyObject *self) {
     date_time_struct dt = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0}, 0};
     _localnow(&dt);
-
-    char datetime_string[33] = {0};
-    _format_date_time(&dt, datetime_string);
-
-    return PyUnicode_FromString(datetime_string);
+    return format_dtstruct(&dt);
 }
 
 static PyMethodDef rfc3339_methods[] = {
@@ -669,7 +625,7 @@ static PyMethodDef rfc3339_methods[] = {
     {
         "to_rfc3339_string",
         (PyCFunction) to_rfc3339_string,
-        METH_VARARGS,
+        METH_O,
         PyDoc_STR("Serialize datetime to RFC3339 compliant date-time string.")
     },
     {

@@ -118,3 +118,49 @@ md_status md_parse(const char *s, size_t n, md_datetime *out) {
 
     return parse_compact(s, n, out);
 }
+
+static const char digit_pairs[201] =
+    "00010203040506070809"
+    "10111213141516171819"
+    "20212223242526272829"
+    "30313233343536373839"
+    "40414243444546474849"
+    "50515253545556575859"
+    "60616263646566676869"
+    "70717273747576777879"
+    "80818283848586878889"
+    "90919293949596979899";
+
+static void write2(char *p, int v) {
+    memcpy(p, digit_pairs + 2 * v, 2);
+}
+
+void md_format(const md_datetime *dt, char out[32]) {
+    int offset = dt->offset;
+    char sign = '+';
+    if (offset < 0) {
+        sign = '-';
+        offset = -offset;
+    }
+
+    write2(out, dt->year / 100);
+    write2(out + 2, dt->year % 100);
+    out[4] = '-';
+    write2(out + 5, dt->month);
+    out[7] = '-';
+    write2(out + 8, dt->day);
+    out[10] = 'T';
+    write2(out + 11, dt->hour);
+    out[13] = ':';
+    write2(out + 14, dt->minute);
+    out[16] = ':';
+    write2(out + 17, dt->second);
+    out[19] = '.';
+    write2(out + 20, dt->usec / 10000);
+    write2(out + 22, dt->usec / 100 % 100);
+    write2(out + 24, dt->usec % 100);
+    out[26] = sign;
+    write2(out + 27, offset / 60);
+    out[29] = ':';
+    write2(out + 30, offset % 60);
+}

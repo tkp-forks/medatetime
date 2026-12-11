@@ -17,4 +17,7 @@ typedef enum { MD_OK = 0, MD_DATE_INVALID = 1, MD_TIME_INVALID = 2 } md_status;
  */
 md_status md_parse(const char *s, size_t n, md_datetime *out);
 
+/* Write YYYY-MM-DDTHH:MM:SS.ffffff+HH:MM, exactly 32 bytes, no NUL */
+void md_format(const md_datetime *dt, char out[32]);
+
 #endif

@@ -7,6 +7,7 @@ import medatetime
 
 RFC3339_DATE_TIME = "2016-07-18T12:58:26.485897+02:00"
 DATE_TIME = medatetime.from_string(RFC3339_DATE_TIME)
+DATE_TIME_NEGATIVE = medatetime.from_string("2016-07-18T12:58:26.485897-02:30")
 TIMESTAMP = time()
 LOCAL = datetime.now().astimezone().tzinfo
 
@@ -31,6 +32,10 @@ OPERATIONS = {
     "format": {
         "datetime": lambda: DATE_TIME.isoformat(),
         "medatetime": lambda: medatetime.to_string(DATE_TIME),
+    },
+    "format_negative": {
+        "datetime": lambda: DATE_TIME_NEGATIVE.isoformat(),
+        "medatetime": lambda: medatetime.to_string(DATE_TIME_NEGATIVE),
     },
     "utcnow": {
         "datetime": lambda: datetime.now(UTC),
