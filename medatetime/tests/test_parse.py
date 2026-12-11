@@ -131,5 +131,8 @@ def test_matches_udatetime(s):
     assert result == want
     assert result.utcoffset() == want.utcoffset()
     assert old is not None
-    assert old == result
+    # udatetime scales the fraction with pow() under -Ofast, which can come out
+    # just below the exact value and truncate to 1 µs less on some compilers
+    assert old.replace(microsecond=0) == result.replace(microsecond=0)
+    assert result.microsecond - old.microsecond in (0, 1)
     assert old.utcoffset() == result.utcoffset()
