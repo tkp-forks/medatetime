@@ -1,4 +1,4 @@
-from datetime import datetime as dt_datetime, timedelta, timezone, tzinfo
+from datetime import UTC, datetime as dt_datetime, timedelta, tzinfo
 from math import ceil, floor
 from time import gmtime, time
 
@@ -67,7 +67,7 @@ def _format_date_time(date_time):
 
 def _get_local_utc_offset():
     ts = time()
-    return (dt_datetime.fromtimestamp(ts) - dt_datetime.fromtimestamp(ts, timezone.utc).replace(tzinfo=None)).total_seconds() / 60
+    return (dt_datetime.fromtimestamp(ts) - dt_datetime.fromtimestamp(ts, UTC).replace(tzinfo=None)).total_seconds() / 60
 
 
 local_utc_offset = _get_local_utc_offset()

@@ -14,7 +14,7 @@ description = "Fast RFC3339 compliant date-time library"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 version = "0.0.17"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = []
 
 classifiers = [
@@ -23,7 +23,6 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -34,6 +33,7 @@ dependencies = []
 
 [project.optional-dependencies]
 develop = [
+    "benched[sphinx]>=0.7,<0.8",
     "build",
     "bump-my-version",
     "check-dist",
@@ -45,6 +45,7 @@ develop = [
     "mdformat-myst",
     "mdformat-tables>=1",
     "pytest",
+    "pytest-benchmark",
     "pytest-cov",
     "ruff",
     "twine",
@@ -58,6 +59,11 @@ develop = [
 [project.urls]
 Repository = "https://github.com/tkp-forks/medatetime"
 Homepage = "https://github.com/tkp-forks/medatetime"
+
+[tool.benched]
+benchmark_paths = ["benchmarks"]
+# committed history; the docs embed renders it at build time
+results_dir = "benchmarks/results"
 
 [tool.bumpversion]
 current_version = "0.0.17"
@@ -76,7 +82,7 @@ search = 'version = "{current_version}"'
 replace = 'version = "{new_version}"'
 
 [tool.cibuildwheel]
-build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+build = "cp311-* cp312-* cp313-* cp314-*"
 test-command = "pytest -vvv {project}/medatetime/tests"
 test-extras = "develop"
 
@@ -184,3 +190,14 @@ section-order = [
     "F401",
     "F403",
 ]
+
+[tool.yardang]
+title = "medatetime"
+root = "README.md"
+pages = [
+    "docs/src/introduction.md",
+    "docs/src/benchmarks.md",
+]
+use-autoapi = true
+autoapi-ignore = ["*/tests/*"]
+extensions = ["benched.sphinx"]

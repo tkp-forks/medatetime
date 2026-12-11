@@ -1,7 +1,7 @@
 import sys
 import unittest
 from copy import deepcopy
-from datetime import datetime, timedelta, timezone, tzinfo
+from datetime import UTC, datetime, timedelta, tzinfo
 from pickle import dumps, loads
 
 import medatetime
@@ -11,7 +11,7 @@ NO_DST = timedelta(0)
 
 class Test(unittest.TestCase):
     def test_utcnow(self):
-        dt_now = datetime.now(timezone.utc)
+        dt_now = datetime.now(UTC)
         now = medatetime.utcnow()
 
         self.assertIsInstance(now, datetime)
@@ -124,7 +124,7 @@ class Test(unittest.TestCase):
         HOUR = 3600
 
         for t in range(0, DAY, HOUR):
-            dt = datetime.fromtimestamp(t, timezone.utc)
+            dt = datetime.fromtimestamp(t, UTC)
             udt = medatetime.utcfromtimestamp(t)
 
             self.assertIsInstance(udt, datetime)
@@ -144,7 +144,7 @@ class Test(unittest.TestCase):
             return
 
         for t in range(0, DAY * -1, HOUR * -1):
-            dt = datetime.fromtimestamp(t, timezone.utc)
+            dt = datetime.fromtimestamp(t, UTC)
             udt = medatetime.utcfromtimestamp(t)
 
             self.assertIsInstance(udt, datetime)
